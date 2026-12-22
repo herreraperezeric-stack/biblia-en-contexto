@@ -23,7 +23,7 @@ button{cursor:pointer}.pri{background:var(--gran);color:#fff;border-color:var(--
 .small{font-size:14px;color:var(--soft)}[hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-<style>#load,#s5,#bc,#btodos,#bpara,#ps,#autores button,header label,[data-go=s5],#p2 .small{display:none!important}#autores article:not(:has(p)){display:none}</style>
+<style>#load,#s5,#bc,#btodos,#bpara,#ps,#autores button,header label,[data-go=s5]{display:none!important}#autores article:not(:has(p)){display:none}</style>
 </head>
 <body>
 <style>
@@ -123,12 +123,13 @@ footer{padding-block:26px;background:var(--gran);color:#ffe3e9;font-size:15px}fo
 .cc article{display:grid;grid-template-columns:64px 1fr;gap:14px;padding:16px 0;border-top:1px solid var(--line);max-width:760px}.cc b{font:800 24px/1.2 Alegreya,serif;color:var(--v1)}.cc p{margin:0}
 .au{display:grid;gap:0 40px;margin-bottom:34px}.au article{border-top:1px solid var(--line);padding:18px 0}.au h3 span{font:400 15px "Alegreya Sans",sans-serif;color:var(--soft)}.au p{margin:4px 0 10px;white-space:pre-wrap}
 @media(min-width:820px){.au{grid-template-columns:1fr 1fr}}
+#gq{display:grid;gap:22px;max-width:760px}#gq label{font-weight:700;font-size:18px;display:block}#gq textarea{width:100%;min-height:88px;display:block;margin-top:8px;resize:vertical}#guia hr{border:0;border-top:1px solid var(--line);margin:34px 0}
 </style>
 <div id="vB" hidden>
 <div class="tabs" role="tablist"><button role="tab" data-p="p1" data-t="tText">Texto</button><button role="tab" data-p="p2" data-t="tCom">Comentarios bíblicos</button><button role="tab" data-p="p3" data-t="tStu">Estudio bíblico</button></div>
 <section id="p1"><div class="w"><div class="load" id="load"><h3 data-t="ldH">Carga la Biblia completa una sola vez</h3><p data-t="ldP">El texto oficial de la Reina-Valera 1909 es gratuito y de dominio público. Se guarda en este dispositivo.</p><ol><li><a href="https://ebible.org/Scriptures/spaRV1909_vpl.zip" data-t="ldA">Descarga la Biblia desde ebible.org</a> <span data-t="ldB">(archivo .zip, no hace falta abrirlo).</span></li><li data-t="ldC">Vuelve aquí y elige ese archivo.</li></ol><label class="small" for="arch" data-t="ldF">Archivo de la Biblia (.zip, .txt o .xml)</label><input type="file" id="arch" accept=".zip,.txt,.xml" style="display:block;width:100%"><p id="ldS" role="status" style="margin:10px 0 0"></p></div><div id="lec"></div><p id="falta"></p></div></section>
-<section id="p2" hidden><div class="w"><h2 data-t="tCom">Comentarios bíblicos</h2><p class="small" data-t="cNote">Explicación por versículos redactada por Claude. No es obra de un comentarista publicado.</p><button class="pri" id="bc" data-t="cBtn">Preparar comentarios de este capítulo</button><div class="cc" id="cc"></div></div></section>
-<section id="p3" hidden><div class="w"><h2 data-t="sH">Qué dijeron sobre este capítulo</h2><p data-t="sNote">Resúmenes con palabras propias y enlace a la fuente, no textos completos. Si no aparece una fuente fiable, se dice. Abre el enlace antes de citar a un autor.</p><div class="f1"><button class="pri" id="btodos" data-t="sAll">Buscar en los 11 autores</button><button id="bpara" data-t="sStop" hidden>Detener</button></div><p class="small" id="ps" role="status"></p><div id="autores"></div></div></section>
+<section id="p2" hidden><div class="w"><h2 data-t="tCom">Comentarios bíblicos</h2><p class="small" data-t="cNote">Explicación por versículos redactada por Claude. No es obra de un comentarista publicado.</p><h3 id="ct2" style="font-size:24px;margin:18px 0 10px"></h3><button class="pri" id="bc" data-t="cBtn">Preparar comentarios de este capítulo</button><div class="cc" id="cc"></div></div></section>
+<section id="p3" hidden><div class="w"><div id="guia" hidden><h2 data-t="gH">Estudio guiado del capítulo</h2><div id="gq"></div><hr></div><h2 data-t="sH">Qué dijeron sobre este capítulo</h2><p data-t="sNote">Resúmenes con palabras propias y enlace a la fuente, no textos completos. Si no aparece una fuente fiable, se dice. Abre el enlace antes de citar a un autor.</p><div class="f1"><button class="pri" id="btodos" data-t="sAll">Buscar en los 11 autores</button><button id="bpara" data-t="sStop" hidden>Detener</button></div><p class="small" id="ps" role="status"></p><div id="autores"></div></div></section>
 </div>
 <footer><div class="w"><span data-t="foot">Comentarios redactados por Claude como guía de estudio; compáralos con comentarios publicados y con tu comunidad. Texto bíblico: Reina-Valera 1909, dominio público.</span> <a href="https://ebible.org/spaRV1909/">ebible.org</a></div></footer>
 
@@ -583,12 +584,17 @@ function vista(w){$('vE').hidden=$('heroE').hidden=$('pas').hidden=$('gru').hidd
 function abrir(b,c){const l=LB.find(x=>x[0]===b)||LB[0];pos=[l[0],Math.min(l[2],Math.max(1,c))];ls.set('pos',pos);para=true;vista('b');U=lang==='es'?UI:{...UI,...(ls.get('ui2:'+lang)||{})};labels();
  $('lib').value=pos[0];$('cap').innerHTML=Array.from({length:l[2]},(_,i)=>`<option value="${i+1}">${i+1}</option>`).join('');$('cap').value=pos[1];pinta()}
 const ir=(b,c)=>{location.hash=`leer-${b}-${c}`};
-function pinta(){$('bt').textContent=cita();pintaTexto();comenta();autores()}
+function pinta(){$('bt').textContent=cita();pintaTexto();comenta();guia();autores();traeCom()}
 function pintaTexto(todo){const c=biblia?.[pos[0]]?.[pos[1]],e=BASE.find(s=>s.id===ESC[K()]);const url=`https://ebible.org/spaRV1909/${pos[0]}${String(pos[1]).padStart(pos[0]==='PSA'?3:2,'0')}.htm`;
  const v=c||(e?e.t.map(x=>[x[0],x.slice(1).map(g=>g[1]).join('')]):[]);
  $('lec').innerHTML=v.map(x=>`<p><sup>${E(x[0])}</sup>${E(x[1])}</p>`).join('');$('load').hidden=!!c&&!todo;
  $('falta').innerHTML=(c?'':E(v.length?U.part:U.nochap)+` <a href="${url}" style="color:var(--v2)">${E(U.online)}</a>. `)+(e?`<a href="#${e.id}" style="color:var(--v2)">${E(U.scene)}</a>`:'')}
-function comenta(){const c=ls.get(`c-${K()}-${lang}`);const e=lang==='es'&&BASE.find(s=>s.id===ESC[K()]),d=Array.isArray(c)?c:e?.com;$('cc').innerHTML=d?d.map(x=>`<article><b>${E(x?.[0])}</b><p>${E(x?.[1])}</p></article>`).join(''):'<p>Todavía no hay comentarios incluidos para este capítulo.</p>';$('bc').hidden=!!c;if(!ocup.c)$('bc').textContent=U.cBtn}
+const COM={};let carga=0;
+async function traeCom(){const b=pos[0],n=++carga;if(!(b in COM)){try{const x=await fetch('com/'+b+'.json');COM[b]=x.ok?await x.json():{}}catch{return}}if(pos&&n===carga){comenta();guia()}}
+const inc=()=>lang==='es'&&COM[pos[0]]?.[pos[1]]||null;
+function guia(){const x=inc(),a=(ls.get('e-'+K())||{}).a||[];$('guia').hidden=!x;$('gq').innerHTML=x?x.q.map((q,i)=>`<div><label for="g${i}">${E(q)}</label><textarea id="g${i}" placeholder="${E(U.ph)}">${E(a[i]||'')}</textarea></div>`).join(''):''}
+let tg;$('gq').oninput=()=>{const k='e-'+K(),o={a:[...$('gq').querySelectorAll('textarea')].map(x=>x.value),at:Date.now()};ls.set(k,o);clearTimeout(tg);tg=setTimeout(()=>push(k,{json:JSON.stringify(o)}),900)};
+function comenta(){const c=ls.get(`c-${K()}-${lang}`);const e=lang==='es'&&BASE.find(s=>s.id===ESC[K()]),x=inc(),d=x?.c||(Array.isArray(c)?c:e?.com);$('ct2').textContent=x?.t||'';$('ct2').hidden=!x;$('cc').innerHTML=d?d.map(x=>`<article><b>${E(x?.[0])}</b><p>${E(x?.[1])}</p></article>`).join(''):'<p>Todavía no hay comentarios incluidos para este capítulo.</p>';$('bc').hidden=!!c||!!x;if(!ocup.c)$('bc').textContent=U.cBtn}
 $('bc').onclick=async()=>{if(!sample||ocup.c)return;const k=`c-${K()}-${lang}`,ct=cita(),tx=biblia?.[pos[0]]?.[pos[1]];ocup.c=1;$('bc').textContent=U.making;let mal=0;
  try{const r=await sample.json(`Escribe un comentario bíblico de ${ct} en ${LANGS[lang]}. Devuelve solo un JSON: [["1-3","comentario"],...], entre 6 y 12 entradas que cubran todo el capítulo en orden. Cada comentario, de 30 a 70 palabras: sentido en su contexto histórico y literario, y términos hebreos o griegos solo si ayudan. Distingue dato de interpretación, presenta con justicia las lecturas de distintas tradiciones cristianas y respeta al judaísmo. No atribuyas ideas a autores concretos ni inventes fuentes.${tx?'\nTexto: '+JSON.stringify(tx):''}`);
   if(!Array.isArray(r)||!r.length)throw 0;const o=r.map(x=>[String(x?.[0]??''),String(x?.[1]??'')]);ls.set(k,o);push(k,{json:JSON.stringify(o)})}catch{mal=1}
@@ -624,7 +630,7 @@ cur=all().find(x=>x.id===ls.get('last'))||BASE[0];route();
 (async()=>{const use=n=>window.claude?.use?window.claude.use(n).catch(()=>null):Promise.resolve(null);
  use('sample').then(async s=>{sample=s;ai(!!s);try{busca=!!s&&!!(await s.limits()).webSearch}catch{}if(pos)autores();if(s&&(cur.lang||'es')!==lang)show()});
  const[d,u]=await Promise.all([use('db'),use('user')]);if(!d||!u)return;try{uid=await u.id();if(!uid)return;db=d;pull();
- const c=await db.collection('data/users/'+uid).get();for(const x of c.docs){const j=x.data()?.json;if(!j)continue;const q=x.id||'';if(/^[ck]-/.test(q)){if(!ls.get(q))ls.set(q,JSON.parse(j));continue}const s=norm(JSON.parse(j));if(s&&!mine.some(m=>m.id===s.id))mine.push(s)}
+ const c=await db.collection('data/users/'+uid).get();for(const x of c.docs){const j=x.data()?.json;if(!j)continue;const q=x.id||'';if(/^[cke]-/.test(q)){if(!ls.get(q))ls.set(q,JSON.parse(j));continue}const s=norm(JSON.parse(j));if(s&&!mine.some(m=>m.id===s.id))mine.push(s)}
  ls.set('mine',mine);nav();if(pos)pinta();if(location.hash.slice(1)!==cur.id&&location.hash)route()}catch{}})();
 }
 </script>
