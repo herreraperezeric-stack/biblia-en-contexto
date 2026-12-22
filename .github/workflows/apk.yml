@@ -15,6 +15,8 @@ jobs:
         run: |
           curl -fsSL --retry 3 -o /tmp/rv.zip https://ebible.org/Scriptures/spaRV1909_vpl.zip
           python3 herramientas/biblia.py /tmp/rv.zip app/src/main/assets/biblia.json
+      - name: Revisar citas
+        run: python3 herramientas/citas.py app/src/main/assets/biblia.json comentarios
       - run: gradle --no-daemon assembleDebug
       - uses: actions/upload-artifact@v4
         with:
