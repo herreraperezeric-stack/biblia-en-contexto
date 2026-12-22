@@ -13,3 +13,5 @@ for b, c, v, t in mejor:
     sal.setdefault(LIBROS[orden.index(b.upper())], {}).setdefault(c, []).append([v, t])
 json.dump(sal, open(sys.argv[2], "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
 print(len(orden), "libros,", len(mejor), "versículos")
+for b, c, v in (("GEN", "1", 0), ("SNG", "1", 0), ("JHN", "3", 15), ("JAS", "1", 0), ("REV", "22", -1)):
+    print(b, c, sal[b][c][v])
