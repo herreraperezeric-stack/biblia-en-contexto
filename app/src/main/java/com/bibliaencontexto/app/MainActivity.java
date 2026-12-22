@@ -1,0 +1,85 @@
+package com.bibliaencontexto.app;
+
+import android.app.Activity;
+import android.content.ActivityNotFoundException;
+import android.content.Intent;
+import android.net.Uri;
+import android.os.Bundle;
+import android.webkit.WebResourceRequest;
+import android.webkit.WebResourceResponse;
+import android.webkit.WebSettings;
+import android.webkit.WebView;
+import android.webkit.WebViewClient;
+import java.io.ByteArrayInputStream;
+import java.io.IOException;
+
+/** Muestra la aplicación, guardada en assets, dentro de un WebView. */
+public class MainActivity extends Activity {
+    // Dominio interno: nunca sale a la red, se sirve desde assets.
+    private static final String HOST = "appassets.androidplatform.net";
+    private WebView web;
+
+    @Override
+    protected void onCreate(Bundle estado) {
+        super.onCreate(estado);
+        web = new WebView(this);
+        web.setBackgroundColor(getColor(R.color.granate));
+        android.widget.FrameLayout marco = new android.widget.FrameLayout(this);
+        marco.setBackgroundColor(getColor(R.color.granate));
+        marco.addView(web);
+        // Android 15+ dibuja bajo las barras del sistema: se deja el margen.
+        marco.setOnApplyWindowInsetsListener((v, i) -> {
+            v.setPadding(i.getSystemWindowInsetLeft(), i.getSystemWindowInsetTop(),
+                    i.getSystemWindowInsetRight(), i.getSystemWindowInsetBottom());
+            return i.consumeSystemWindowInsets();
+        });
+        setContentView(marco);
+
+        WebSettings s = web.getSettings();
+        s.setJavaScriptEnabled(true);
+        s.setDomStorageEnabled(true);
+        s.setAllowFileAccess(false);
+        s.setAllowContentAccess(false);
+        web.setWebViewClient(new WebViewClient() {
+            @Override
+            public WebResourceResponse shouldInterceptRequest(WebView v, WebResourceRequest r) {
+                Uri u = r.getUrl();
+                if (!HOST.equals(u.getHost())) return null;
+                String p = u.getPath() == null || u.getPath().equals("/") ? "index.html" : u.getPath().substring(1);
+                String tipo = p.endsWith(".html") ? "text/html" : p.endsWith(".json") ? "application/json" : "application/octet-stream";
+                try {
+                    return new WebResourceResponse(tipo, "utf-8", getAssets().open(p));
+                } catch (IOException e) {
+                    return new WebResourceResponse("text/plain", "utf-8", 404, "Not Found", null, new ByteArrayInputStream(new byte[0]));
+                }
+            }
+
+            @Override
+            public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest r) {
+                Uri u = r.getUrl();
+                if (HOST.equals(u.getHost())) return false;
+                if ("https".equals(u.getScheme()) || "http".equals(u.getScheme())) {
+                    try {
+                        startActivity(new Intent(Intent.ACTION_VIEW, u));
+                    } catch (ActivityNotFoundException ignorada) {
+                        // No hay navegador instalado.
+                    }
+                }
+                return true;
+            }
+        });
+        if (estado == null || web.restoreState(estado) == null) web.loadUrl("https://" + HOST + "/index.html");
+    }
+
+    @Override
+    protected void onSaveInstanceState(Bundle estado) {
+        super.onSaveInstanceState(estado);
+        web.saveState(estado);
+    }
+
+    @Override
+    @SuppressWarnings("deprecation")
+    public void onBackPressed() {
+        if (web.canGoBack()) web.goBack(); else super.onBackPressed();
+    }
+}
