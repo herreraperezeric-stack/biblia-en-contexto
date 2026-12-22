@@ -22,11 +22,12 @@ for f in sorted(pathlib.Path(sys.argv[2]).glob("*.txt")):
                 if len(t.split()) < 4: continue
                 tot += 1
                 if " " + t + " " in caps.get((f.stem, cap), "") : continue
-                mal += 1; otro = " " + t + " " in todo; print("CITA", f.stem, cap, "OTRO" if otro else "NO", "|", p.strip()); print("CITA   v2S2:26", B["2SA"]["2"][25][1]) if "devorar" in t else None
+                mal += 1; otro = " " + t + " " in todo; print("CITA", f.stem, cap, "OTRO" if otro else "NO", "|", p.strip())
                 w = set(t.split()); cand = [(len(w & set(lim(v[1]).split())), v) for v in B.get(f.stem, {}).get(cap, [])]
                 if otro: print("CITA   en", [k for k, x in caps.items() if " " + t + " " in x][:3])
                 if cand and not otro: n, v = max(cand, key=lambda x: x[0]); print("CITA   ->", v[0], v[1])
     for c, u in uso.items():
         ult = int(re.findall(r"\d+", B[f.stem][c][-1][0])[-1])
         if u < ult: print("CITAS CORTO", f.stem, c, "termina en", ult, "y los comentarios en", u)
+for k in ("38", "39", "40", "41"): print("CITAS JOB", k, len(B["JOB"][k]), B["JOB"][k][0], B["JOB"][k][-1])
 print("CITAS revisadas", tot, "dudosas", mal)
