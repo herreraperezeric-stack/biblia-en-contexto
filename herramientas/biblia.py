@@ -9,7 +9,7 @@ if len(orden) != 66 or len(mejor) < 31000:
     sys.exit(f"Biblia incompleta: {len(orden)} libros, {len(mejor)} versículos")
 sal = {}
 for b, c, v, t in mejor:
-    t = re.sub(r"\s+", " ", t.replace("¶", "")).strip()
+    t = re.sub(r"\s+", " ", re.sub(r"[¶\[\]]", "", t)).strip()
     sal.setdefault(LIBROS[orden.index(b.upper())], {}).setdefault(c, []).append([v, t])
 json.dump(sal, open(sys.argv[2], "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
 print(len(orden), "libros,", len(mejor), "versículos")
