@@ -3,7 +3,8 @@ import html, json, re, sys, zipfile
 LIBROS = "GEN EXO LEV NUM DEU JOS JDG RUT 1SA 2SA 1KI 2KI 1CH 2CH EZR NEH EST JOB PSA PRO ECC SNG ISA JER LAM EZK DAN HOS JOL AMO OBA JON MIC NAM HAB ZEP HAG ZEC MAL MAT MRK LUK JHN ACT ROM 1CO 2CO GAL EPH PHP COL 1TH 2TH 1TI 2TI TIT PHM HEB JAS 1PE 2PE 1JN 2JN 3JN JUD REV".split()
 def limpia(t):
     t = re.sub(r"<(f|x|s|h|id|toc|rem|cl|cp)\b[^>]*(?<!/)>.*?</\1>", "", t, flags=re.S)
-    t = html.unescape(re.sub(r"<[^>]+>", " ", t))
+    t = re.sub(r"</?(p|q|b|l|tr|tc|table|milestone|d|r)\b[^>]*>", " ", t)
+    t = re.sub(r"([¿¡(])\s+", r"\1", html.unescape(re.sub(r"<[^>]+>", "", t)))
     return re.sub(r"\s+([,.;:?!)])", r"\1", re.sub(r"\s+", " ", re.sub(r"[¶\[\]]", "", t))).strip()
 z = zipfile.ZipFile(sys.argv[1])
 x = max((z.read(n).decode("utf-8-sig", "replace") for n in z.namelist() if n.lower().endswith(".xml")), key=len)

@@ -201,7 +201,7 @@
 ?¿Puedes tener razón y no tener compasión?
 #35 Canciones en la noche
 1-8|Nuestro pecado o nuestra justicia no cambian a Dios, pero sí a otras personas.
-9-16|Muchos claman por el dolor y no preguntan: «¿Dónde está Dios mi Hacedor, que da canciones en la noche?».
+9-15|Muchos claman por el dolor y no preguntan: «¿Dónde está Dios mi Hacedor, que da canciones en la noche?».
 ?¿A quién afectan nuestros actos?
 ?¿Qué falta en muchos clamores?
 ?¿Qué canción te sostiene de noche?
@@ -219,20 +219,21 @@
 ?¿Cuándo te detuviste por última vez a mirar el cielo?
 #38 Desde el torbellino
 1-3|Dios responde a Job, no a los amigos. No explica la causa de su dolor ni le menciona pecado.
-4-41|«¿Dónde estabas cuando yo fundaba la tierra?». Mar, luz, nieve, estrellas, cuervos. Hace llover donde no hay hombre: el mundo no gira solo alrededor de nosotros.
+4-38|«¿Dónde estabas cuando yo fundaba la tierra?». Mar, luz, nieve y estrellas. Hace llover donde no hay hombre: el mundo no gira solo alrededor de nosotros.
 ?¿Qué no explica Dios?
 ?¿Qué efecto tienen tantas preguntas?
 ?¿Qué te consuela o te incomoda de esta respuesta?
 #39 Animales libres
-1-30|Cabras monteses, asnos salvajes, el avestruz torpe, el caballo valiente, el águila. Dios se deleita en criaturas que a nadie sirven. Conoce hasta los meses en que paren.
+1-29|Leones, cuervos, cabras monteses, asnos salvajes, el avestruz torpe, el caballo valiente, el águila. Dios se deleita en criaturas que a nadie sirven. Conoce hasta los meses en que paren.
+30|El águila cierra la lista. En esta edición, el versículo incluye también la primera respuesta de Job: «He aquí que yo soy vil… Mi mano pongo sobre mi boca».
 ?¿Qué animales aparecen?
 ?¿Qué dice esto del cuidado de Dios?
 ?¿Qué criatura te enseña algo sobre él?
-#40 La mano en la boca
-1-5|«He aquí que yo soy vil… Mi mano pongo sobre mi boca».
-6-24|Dios sigue: ¿podrías tú gobernar el mundo y humillar a todo soberbio? Presenta a Behemoth, quizá el hipopótamo o un símbolo del poder indomable.
-?¿Cómo reacciona Job?
-?¿Qué reto le hace Dios?
+#40 ¿Tienes tú brazo como Dios?
+1-9|Dios vuelve a hablar desde la tormenta. Job no debe condenar a Dios para justificarse a sí mismo.
+10-19|El reto sigue: ¿podrías tú gobernar el mundo y humillar a todo soberbio? Presenta a Behemoth, quizá el hipopótamo o un símbolo del poder indomable.
+?¿Qué pregunta le hace Dios?
+?¿Qué reto le plantea?
 ?¿Querrías de verdad gobernar el mundo?
 #41 Leviatán
 1-34|Un ser temible, descrito como cocodrilo o como monstruo del caos. Nadie lo domina, pero también él es criatura de Dios. El mal y el caos son reales, y no están fuera de su mano.
