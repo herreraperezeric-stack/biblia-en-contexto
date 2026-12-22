@@ -452,7 +452,7 @@
 ?¿Para quién se levanta?
 ?¿Qué arma, aunque sea verbal, deberías soltar?
 #77 Cuando no puedo dormir
-1-9|«¿Hase olvidado Dios de tener misericordia?». Las preguntas de una noche larga.
+1-9|«¿Ha olvidado Dios el tener misericordia?». Las preguntas de una noche larga.
 10-20|Decide recordar las obras antiguas. Dios abrió camino en el mar «y tus pisadas no fueron conocidas»: guía aunque no se vean sus huellas.
 ?¿Qué preguntas se hace?
 ?¿Qué lo ayuda a cambiar de mirada?
@@ -518,7 +518,7 @@
 ?¿Qué privilegio reciben?
 ?¿A quién te sorprendería encontrar en la familia de Dios?
 #88 El salmo sin luz
-1-9|«Harta está mi alma de males». Día y noche clama.
+1-9|«Mi alma está harta de males». Día y noche clama.
 10-18|Es el salmo más oscuro: no hay giro final, y termina en tinieblas. Aun así, está dirigido a Dios y tiene sitio en la Biblia. Si hoy te sientes así, busca a alguien con quien hablar.
 ?¿Qué hace el salmista aunque no haya respuesta?
 ?¿Por qué ayuda que exista este salmo?
@@ -595,7 +595,7 @@
 ?¿Cómo se entra?
 ?¿Qué alivio te da no haberte hecho a ti mismo?
 #101 El compromiso de un gobernante
-1-4|«En la integridad de mi corazón andaré en medio de mi casa»: empieza por su casa.
+1-4|«En integridad de mi corazón andaré en medio de mi casa»: empieza por su casa.
 5-8|Se rodeará de gente fiel, no de mentirosos.
 ?¿Dónde empieza la integridad?
 ?¿Qué personas busca?
@@ -625,7 +625,7 @@
 ?¿Qué se dice de José?
 ?¿Podrías contar tu historia solo desde lo que Dios hizo?
 #106 Memoria sincera
-1-33|La misma historia desde los fallos del pueblo. «Bien presto se olvidaron de sus obras».
+1-33|La misma historia desde los fallos del pueblo. «Apresuráronse, olvidáronse de sus obras».
 34-48|«Muchas veces los libró… él con todo, miraba cuando estaban en angustia». Cierra el cuarto libro.
 ?¿En qué se diferencia del salmo anterior?
 ?¿Qué hace Dios a pesar de todo?
@@ -660,7 +660,7 @@
 ?¿Dónde empieza la sabiduría?
 ?¿Qué obra de Dios quieres estudiar más?
 #112 La persona que teme a Dios
-1-10|Pareja del anterior: lo que allí se dice de Dios aquí se refleja en quien lo sigue. Es clemente, presta, reparte a los pobres. «De mal rumor no tendrá temor».
+1-10|Pareja del anterior: lo que allí se dice de Dios aquí se refleja en quien lo sigue. Es clemente, presta, reparte a los pobres. «De mala fama no tendrá temor».
 ?¿Qué rasgos comparte con el Salmo 111?
 ?¿Cómo usa su dinero?
 ?¿A quién te vas pareciendo?
@@ -699,7 +699,7 @@
 ?¿Cuándo gritó la gente estas palabras a Jesús?
 ?¿Qué rechazo tuyo ha usado Dios?
 #119 Amor por la palabra
-1-88|Veintidós estrofas, una por letra hebrea. No es un elogio de reglas frías, sino amor por quien habla: «En mi corazón he guardado tus dichos, para no pecar contra ti». También hay lágrimas: «Abatida hasta el polvo está mi alma».
+1-88|Veintidós estrofas, una por letra hebrea. No es un elogio de reglas frías, sino amor por quien habla: «En mi corazón he guardado tus dichos, para no pecar contra ti». También hay lágrimas: su alma está pegada al polvo (v. 25).
 89-176|«Lámpara es á mis pies tu palabra, y lumbrera á mi camino»: luz para el paso siguiente, no para todo el recorrido. Acaba con humildad: «Yo anduve errante como oveja extraviada».
 ?¿Qué nombres da a la enseñanza de Dios?
 ?¿Qué hace el salmista cuando sufre?
@@ -766,13 +766,13 @@
 ?¿Qué descubre de Dios?
 ?¿Qué amanecer estás esperando?
 #131 Como un niño destetado
-1-3|«No anduve en grandezas». El niño destetado ya no busca a su madre por la leche, sino por estar con ella.
+1-3|«Ni anduve en grandezas». El niño destetado ya no busca a su madre por la leche, sino por estar con ella.
 ?¿A qué renuncia?
 ?¿Qué imagen de Dios sugiere?
 ?¿Buscas a Dios por lo que da o por él mismo?
 #132 Una lámpara para el ungido
 1-10|David no quería descansar hasta hallar lugar para Dios.
-11-18|Dios responde con un juramento más grande. «A sus pobres saciaré de pan».
+11-18|Dios responde con un juramento más grande. «Sus pobres saciaré de pan».
 ?¿Qué prometió David y qué promete Dios?
 ?¿Quiénes reciben pan?
 ?¿Qué deseo de honrar a Dios tienes pendiente?
@@ -794,7 +794,7 @@
 ?¿Qué ídolo moderno ve y oye menos de lo que promete?
 #136 Para siempre es su misericordia
 1-9|Veintiséis veces se responde: «porque para siempre es su misericordia». La creación misma nace de ella.
-10-26|También la historia y el pan de cada día: «el que da mantenimiento á toda carne».
+10-26|También la historia y el pan de cada día: «Él da mantenimiento á toda carne».
 ?¿Qué efecto tiene repetirlo?
 ?¿Qué acciones incluye?
 ?¿Escribirías tres líneas propias con esa respuesta?
@@ -818,7 +818,7 @@
 ?¿Te atreves a orar los versículos 23 y 24?
 #140 Lengua de serpiente
 1-8|Pide ser guardado de violentos y de lazos ocultos.
-9-13|«Yo sé que hará Jehová el juicio del afligido, el derecho de los menesterosos».
+9-13|«Yo sé que hará Jehová el juicio del afligido, el juicio de los menesterosos».
 ?¿De qué pide protección?
 ?¿Qué sabe con certeza?
 ?¿Qué trampa conviene evitar?
@@ -829,10 +829,10 @@
 ?¿A quién acepta que lo corrija?
 ?¿Qué palabra habrías querido frenar?
 #142 En la cueva
-1-7|«No hay quien me conozca; no tuve refugio, no hay quien volviese por mi vida». Le dice a Dios su queja. «Saca mi alma de la cárcel para que alabe tu nombre».
+1-7|«No había quien me conociese; no tuve refugio, no había quien volviese por mi vida». Le dice a Dios su queja. «Saca mi alma de la cárcel para que alabe tu nombre».
 ?¿Cómo se siente?
 ?¿Qué hace con su queja?
-?¿Quién a tu alrededor diría «no hay quien me conozca»?
+?¿Quién a tu alrededor se siente así de solo?
 #143 Como tierra seca
 1-6|«No entres en juicio con tu siervo; porque no se justificará delante de ti ningún viviente». Pablo lo recoge en Romanos 3:20.
 7-12|«Hazme saber el camino por donde ande». Pide que el buen Espíritu lo guíe.
