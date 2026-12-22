@@ -13,8 +13,9 @@ jobs:
         with: { gradle-version: '8.11.1' }
       - name: Incluir la Biblia completa
         run: |
-          curl -fsSL --retry 3 -o /tmp/rv.zip https://ebible.org/Scriptures/spaRV1909_vpl.zip
-          python3 herramientas/biblia.py /tmp/rv.zip app/src/main/assets/biblia.json
+          curl -fsSL --retry 3 -o /tmp/rv.zip https://ebible.org/Scriptures/spaRV1909_usfx.zip
+          curl -fsSL --retry 3 -o /tmp/vpl.zip https://ebible.org/Scriptures/spaRV1909_vpl.zip
+          python3 herramientas/biblia.py /tmp/rv.zip app/src/main/assets/biblia.json /tmp/vpl.zip
       - name: Revisar citas
         run: python3 herramientas/citas.py app/src/main/assets/biblia.json comentarios
       - run: gradle --no-daemon assembleDebug

@@ -29,5 +29,4 @@ for f in sorted(pathlib.Path(sys.argv[2]).glob("*.txt")):
     for c, u in uso.items():
         ult = int(re.findall(r"\d+", B[f.stem][c][-1][0])[-1])
         if u < ult: print("CITAS CORTO", f.stem, c, "termina en", ult, "y los comentarios en", u)
-for k in ("38", "39", "40", "41"): print("CITAS JOB", k, len(B["JOB"][k]), B["JOB"][k][0], B["JOB"][k][-1])
 print("CITAS revisadas", tot, "dudosas", mal)
