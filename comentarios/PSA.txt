@@ -47,13 +47,13 @@
 ?¿Qué respuesta se da?
 ?¿Cuándo miraste el cielo por última vez sin prisa?
 #9 Refugio del oprimido
-1-10|Gratitud por la justicia de Dios. «Jehová será refugio al pobre, refugio para el tiempo de angustia».
+1-10|Gratitud por la justicia de Dios. «Y será Jehová refugio al pobre, refugio para el tiempo de angustia».
 11-20|No se olvida del clamor de los afligidos. Los pueblos deben recordar que son solo hombres.
 ?¿Para quién es refugio Dios?
 ?¿Qué deben recordar las naciones?
 ?¿A quién puedes ofrecer refugio?
 #10 ¿Por qué estás lejos?
-1-11|El malo persigue al pobre y piensa que Dios no ve. El salmista lo dice en voz alta: «¿por qué te escondes en el tiempo de la tribulación?».
+1-11|El malo persigue al pobre y piensa que Dios no ve. El salmista lo dice en voz alta: «¿Por qué estás lejos, oh Jehová?».
 12-18|Pero Dios sí ha visto, y ampara al huérfano.
 ?¿Qué piensa el malvado sobre Dios?
 ?¿Qué pide el salmista?
@@ -146,7 +146,7 @@
 ?¿Qué puerta tendrías que abrirle?
 #25 Enséñame tus sendas
 1-7|Salmo alfabético en hebreo. «De los pecados de mi mocedad, y de mis rebeliones, no te acuerdes».
-8-22|Dios encamina a los humildes. «Vuélvete á mí, y ten misericordia de mí; porque estoy solo y afligido».
+8-22|Dios encamina a los humildes. «Mírame, y ten misericordia de mí; porque estoy solo y afligido».
 ?¿Qué le pide a Dios que enseñe?
 ?¿Qué quiere que olvide?
 ?¿Qué error de juventud necesitas dejar en sus manos?
@@ -294,7 +294,7 @@
 ?¿Qué lugar ocupa el dinero en tus temores?
 #50 El culto que Dios quiere
 1-15|Dios no tiene hambre: suyo es todo animal del bosque. «E invócame en el día de la angustia: te libraré».
-16-23|Recitan sus leyes y encubren al ladrón. «Pensabas de cierto que sería yo como tú».
+16-23|Recitan sus leyes y encubren al ladrón. «Pensabas que de cierto sería yo como tú».
 ?¿Por qué no necesita Dios los sacrificios?
 ?¿Qué hipocresía denuncia?
 ?¿En qué te imaginas a Dios demasiado parecido a ti?
@@ -364,7 +364,7 @@
 ?¿Por qué necesita una peña más alta?
 ?¿A dónde no llegas por tus propias fuerzas?
 #62 Solo en Dios
-1-8|«En Dios solamente está callada mi alma». Lo repite, como quien se convence. «Derramad delante de él vuestro corazón».
+1-8|«En Dios solamente está acallada mi alma». Lo repite, como quien se convence. «Derramad delante de él vuestro corazón».
 9-12|Grandes y pequeños pesan menos que nada. «Si se aumentare la hacienda, no pongáis el corazón en ella».
 ?¿Qué palabra se repite?
 ?¿En qué no hay que confiar?
@@ -445,3 +445,439 @@
 ?¿Quién decide el tiempo?
 ?¿Qué se dice a los soberbios?
 ?¿Buscas tú mismo ensalzarte?
+#76 El Dios que desarma
+1-6|En Salem, Jerusalén, Dios quebró las flechas y las espadas.
+7-12|Se levanta a juicio «para salvar á todos los mansos de la tierra».
+?¿Qué hace Dios con las armas?
+?¿Para quién se levanta?
+?¿Qué arma, aunque sea verbal, deberías soltar?
+#77 Cuando no puedo dormir
+1-9|«¿Hase olvidado Dios de tener misericordia?». Las preguntas de una noche larga.
+10-20|Decide recordar las obras antiguas. Dios abrió camino en el mar «y tus pisadas no fueron conocidas»: guía aunque no se vean sus huellas.
+?¿Qué preguntas se hace?
+?¿Qué lo ayuda a cambiar de mirada?
+?¿Qué obra de Dios puedes recordar esta noche?
+#78 Contarlo a los hijos
+1-8|«No las encubriremos á sus hijos». Contar la historia para que pongan en Dios su confianza y no repitan los errores.
+9-55|Memoria de milagros y de olvidos. Se acordó de que eran carne, «soplo que va y no vuelve».
+56-72|Dios elige a David, y lo toma de cuidar ovejas.
+?¿Para qué se cuenta la historia?
+?¿Qué se repite en el pueblo y qué en Dios?
+?¿Qué le contarías a un niño sobre tu fe, incluidos tus errores?
+#79 La ciudad saqueada
+1-7|Muertos sin sepultura en Jerusalén. «¿Hasta cuándo, oh Jehová?».
+8-13|«Entre ante tu acatamiento el gemido de los presos». Pide perdón y justicia a la vez.
+?¿Qué ha ocurrido?
+?¿Por quiénes pide?
+?¿Qué ciudad en guerra necesita hoy tu oración?
+#80 Haznos tornar
+1-7|Estribillo: «haz resplandecer tu rostro, y seremos salvos».
+8-19|Israel es una vid traída de Egipto y ahora pisoteada. Jesús dirá: «Yo soy la vid verdadera» (Juan 15:1).
+?¿Qué se repite tres veces?
+?¿Qué le pasó a la vid?
+?¿Qué necesita volver a florecer en ti?
+#81 Si me hubieras oído
+1-7|Fiesta con trompeta. Dios recuerda que quitó la carga de sus hombros.
+8-16|«Ensancha tu boca, y henchirla he». El tono es de un amor dolido: los dejó seguir su propio consejo.
+?¿Qué hizo Dios por ellos?
+?¿Qué lamenta?
+?¿Qué consejo propio te salió mal?
+#82 Juicio a los jueces
+1-4|Dios se levanta en medio de los «dioses», que pueden ser jueces humanos o poderes celestiales. «Defended al pobre y al huérfano».
+5-8|Por no hacerlo tiemblan los cimientos de la tierra. Jesús cita el versículo 6 en Juan 10:34.
+?¿Qué se les reprocha?
+?¿Qué ocurre cuando falta justicia?
+?¿A quién sin voz podrías defender?
+#83 Una coalición
+1-8|Diez pueblos conspiran para borrar el nombre de Israel.
+9-18|Pide que sean vencidos y, sorprendentemente, que «busquen tu nombre, oh Jehová».
+?¿Qué quieren los enemigos?
+?¿Qué otro deseo asoma en el versículo 16?
+?¿Puedes desear el bien de quien se opone a ti?
+#84 Un día en tus atrios
+1-7|Envidia al gorrión que anida junto al altar. Los peregrinos convierten en fuente el valle del llanto y van «de fortaleza en fortaleza».
+8-12|«Mejor es un día en tus atrios que mil fuera de ellos». Prefiere estar en la puerta.
+?¿Qué desea el peregrino?
+?¿Qué hace con el valle?
+?¿Qué lugar te acerca a Dios?
+#85 La justicia y la paz se besaron
+1-7|Dios restauró antes; ¿no volverá a dar vida?
+8-13|«La misericordia y la verdad se encontraron: la justicia y la paz se besaron». Lo que solemos separar, Dios lo une.
+?¿Qué pide a partir del pasado?
+?¿Qué cuatro cosas se encuentran?
+?¿En qué relación te faltan verdad o misericordia?
+#86 Un corazón entero
+1-10|Pobre y afligido, se agarra al carácter de Dios: bueno y perdonador.
+11-17|«Consolida mi corazón para que tema tu nombre»: pide un corazón sin dividir.
+?¿Qué rasgos de Dios menciona?
+?¿Qué quiere para su corazón?
+?¿Qué te divide por dentro?
+#87 Nacidos en Sión
+1-7|Egipto, Babilonia, Filistea, Etiopía: de los enemigos se dirá «éste nació allá». Dios los inscribe como ciudadanos. Uno de los textos más abiertos del Antiguo Testamento.
+?¿Qué pueblos aparecen?
+?¿Qué privilegio reciben?
+?¿A quién te sorprendería encontrar en la familia de Dios?
+#88 El salmo sin luz
+1-9|«Harta está mi alma de males». Día y noche clama.
+10-18|Es el salmo más oscuro: no hay giro final, y termina en tinieblas. Aun así, está dirigido a Dios y tiene sitio en la Biblia. Si hoy te sientes así, busca a alguien con quien hablar.
+?¿Qué hace el salmista aunque no haya respuesta?
+?¿Por qué ayuda que exista este salmo?
+?¿Quién a tu lado podría estar en esta oscuridad?
+#89 ¿Dónde están tus promesas?
+1-37|Canta la fidelidad de Dios y su pacto con David.
+38-52|«Mas tú desechaste». La corona rodó por tierra. «Señor, ¿dónde están tus antiguas misericordias?». Se queja y aun así bendice. Cierra el tercer libro.
+?¿Qué recuerda de la promesa?
+?¿Qué ve en la realidad?
+?¿Qué haces cuando la promesa y los hechos no coinciden?
+#90 Enséñanos a contar los días
+1-6|Oración atribuida a Moisés. «Mil años delante de tus ojos, son como el día de ayer, que pasó».
+7-17|«Enséñanos de tal modo á contar nuestros días, que traigamos al corazón sabiduría». Pide que Dios confirme la obra de sus manos.
+?¿Con qué se compara la vida?
+?¿Para qué sirve contar los días?
+?¿En qué quieres invertir los tuyos?
+#91 Al abrigo del Altísimo
+1-8|Refugio, plumas, escudo. Un canto de confianza en tiempos de peste y guerra.
+9-16|El tentador cita los versículos 11 y 12, y Jesús se niega a usarlos para poner a prueba a Dios (Mateo 4:6-7). No es un amuleto. Dios promete: «con él estaré yo en la angustia».
+?¿Qué imágenes de protección aparecen?
+?¿Cómo se puede usar mal este salmo?
+?¿Qué cambia que Dios prometa estar «en» la angustia?
+#92 Para el sábado
+1-9|Bueno es alabar por la mañana y por las noches.
+10-15|El justo florece como la palma. «Aun en la vejez fructificarán».
+?¿Cuándo conviene alabar?
+?¿Qué promesa hay para los mayores?
+?¿Cómo aprovechas tu día de descanso?
+#93 Más que las muchas aguas
+1-5|Los ríos alzaron su sonido, pero Dios es más poderoso. El caos hace ruido; él reina.
+?¿Qué se levanta contra Dios?
+?¿Qué es firme?
+?¿Qué ruido te impide recordar quién reina?
+#94 Dios de las venganzas
+1-15|«El que plantó el oído, ¿no oirá?». Matan a la viuda y al extranjero creyendo que nadie ve.
+16-23|«En la multitud de mis pensamientos dentro de mí, tus consolaciones alegraban mi alma».
+?¿A quiénes hacen daño?
+?¿Qué lo consuela?
+?¿Dejas la venganza en manos de Dios?
+#95 Hoy, si oyereis su voz
+1-7|«Venid, adoremos y postrémonos». Alegría y reverencia juntas.
+8-11|«No endurezcáis vuestro corazón». Hebreos 3 y 4 insiste en ese «hoy».
+?¿Qué razones hay para cantar?
+?¿Qué advertencia sigue?
+?¿Qué has dejado para mañana?
+#96 Cantad á Jehová canción nueva
+1-9|«Contad entre las gentes su gloria». La alabanza se vuelve misión.
+10-13|Los campos y los árboles se alegran porque viene a juzgar la tierra: el juicio es buena noticia para quien sufre injusticia.
+?¿A quiénes hay que contarlo?
+?¿Por qué se alegra la creación?
+?¿Te alegra o te asusta que Dios juzgue?
+#97 Luz sembrada
+1-9|Los montes se derriten como cera. Se avergüenzan los que sirven a imágenes.
+10-12|«Luz está sembrada para el justo»: como semilla, puede tardar en verse.
+?¿Qué deben aborrecer los que aman a Dios?
+?¿Qué dice la imagen de la luz sembrada?
+?¿Qué luz esperas ver brotar?
+#98 Los ríos batan las manos
+1-3|Dios se acordó de su misericordia, y lo vieron todos los términos de la tierra.
+4-9|Orquesta completa: arpas, trompetas, mar y ríos.
+?¿Qué ha hecho Dios?
+?¿Quiénes forman el coro?
+?¿Cómo expresas tu alegría?
+#99 Santo es él
+1-5|El rey ama el juicio.
+6-9|Moisés, Aarón y Samuel llamaban, y él respondía. «Fuiste un Dios perdonador, y vengador de sus obras»: gracia y seriedad.
+?¿Qué palabra se repite?
+?¿A quiénes recuerda?
+?¿Cómo se unen en ti la confianza y el respeto?
+#100 Con alegría
+1-3|«Él nos hizo, y no nosotros á nosotros mismos». No nos inventamos: pertenecemos.
+4-5|Entrar por sus puertas con gratitud.
+?¿Qué debemos reconocer?
+?¿Cómo se entra?
+?¿Qué alivio te da no haberte hecho a ti mismo?
+#101 El compromiso de un gobernante
+1-4|«En la integridad de mi corazón andaré en medio de mi casa»: empieza por su casa.
+5-8|Se rodeará de gente fiel, no de mentirosos.
+?¿Dónde empieza la integridad?
+?¿Qué personas busca?
+?¿Eres en casa como eres fuera?
+#102 Oración del afligido
+1-11|Como un pájaro solo sobre el tejado. No puede ni comer.
+12-28|«Mas tú, Jehová, permanecerás para siempre». Hebreos 1:10-12 aplica el final a Cristo.
+?¿Con qué aves se compara?
+?¿Qué lo sostiene?
+?¿Qué te recuerda que Dios no cambia?
+#103 No olvides ninguno de sus beneficios
+1-12|Se habla a sí mismo: bendice, alma mía. Perdona, sana, rescata, corona. «Cuanto está lejos el oriente del occidente, hizo alejar de nosotros nuestras rebeliones».
+13-22|Como un padre se compadece. «Acuérdase que somos polvo».
+?¿Qué beneficios enumera?
+?¿Con qué compara el perdón?
+?¿Qué beneficio estás olvidando?
+#104 Un paseo por la creación
+1-23|Manantiales, cigüeñas, vino, leones y luna. El hombre es uno entre muchos y sale a su trabajo hasta la tarde.
+24-35|«¡Cuán muchas son tus obras, oh Jehová!». Todo vive de su aliento.
+?¿Qué orden sigue el recorrido?
+?¿Qué lugar tiene el ser humano?
+?¿Qué cuidado de la creación podrías asumir?
+#105 Memoria agradecida
+1-22|De Abraham a José: «hasta la hora que llegó su palabra, el dicho de Jehová le probó».
+23-45|Egipto, plagas y desierto, contados desde la fidelidad de Dios. No menciona las quejas; el salmo siguiente sí.
+?¿Quién es el protagonista?
+?¿Qué se dice de José?
+?¿Podrías contar tu historia solo desde lo que Dios hizo?
+#106 Memoria sincera
+1-33|La misma historia desde los fallos del pueblo. «Bien presto se olvidaron de sus obras».
+34-48|«Muchas veces los libró… él con todo, miraba cuando estaban en angustia». Cierra el cuarto libro.
+?¿En qué se diferencia del salmo anterior?
+?¿Qué hace Dios a pesar de todo?
+?¿Por qué hacen falta los dos relatos?
+#107 Dígalo quien fue rescatado
+1-32|Cuatro grupos: perdidos en el desierto, presos, enfermos y marineros. Todos claman, y todos son librados. «Hace parar la tempestad en sosiego».
+33-43|Dios cambia desiertos en estanques.
+?¿Con qué grupo te identificas?
+?¿Qué estribillos se repiten?
+?¿A quién le contarás cómo te rescató?
+#108 Despertaré al alba
+1-5|Reúne partes de los Salmos 57 y 60. «Mi corazón está dispuesto, oh Dios».
+6-13|Una oración antigua sirve para una situación nueva.
+?¿Qué salmos combina?
+?¿Por qué reutilizar oraciones?
+?¿Qué oración conocida te sirve hoy?
+#109 Una oración que incomoda
+1-20|Pagan su amor con odio. Pide maldiciones terribles; algunos creen que cita lo que otros dicen de él. No es un modelo de trato al enemigo, sino rabia puesta delante de Dios.
+21-31|«Yo estoy afligido y necesitado; y mi corazón está herido dentro de mí». Dios se pone a la diestra del pobre.
+?¿Qué hizo él y qué recibió?
+?¿Qué hace con su rabia?
+?¿Cómo se lee este salmo junto a «amad á vuestros enemigos»?
+#110 Rey y sacerdote
+1-3|«Siéntate á mi diestra». Es el salmo más citado en el Nuevo Testamento; Jesús lo usa en Marcos 12:35-37.
+4-7|«Tú eres sacerdote para siempre según el orden de Melchîsedech»: base de Hebreos 7.
+?¿Qué dos oficios se unen?
+?¿Cómo lo usa Jesús?
+?¿Qué significa para ti que el Rey también interceda?
+#111 Grandes son las obras
+1-10|Alfabeto de alabanza. Dios da comida, rescate y pacto. «El principio de la sabiduría es el temor de Jehová».
+?¿Qué obras menciona?
+?¿Dónde empieza la sabiduría?
+?¿Qué obra de Dios quieres estudiar más?
+#112 La persona que teme a Dios
+1-10|Pareja del anterior: lo que allí se dice de Dios aquí se refleja en quien lo sigue. Es clemente, presta, reparte a los pobres. «De mal rumor no tendrá temor».
+?¿Qué rasgos comparte con el Salmo 111?
+?¿Cómo usa su dinero?
+?¿A quién te vas pareciendo?
+#113 El que se inclina a mirar
+1-6|Más alto que los cielos, y se humilla para mirar la tierra.
+7-9|Levanta al pobre del polvo y da un hogar a la estéril. Con este salmo empieza el Hallel, que se canta en la Pascua; quizá Jesús lo cantó en la última cena.
+?¿Cómo se unen altura y cercanía?
+?¿A quiénes levanta?
+?¿Ante quién podrías inclinarte tú?
+#114 El mar huyó
+1-8|Poema breve sobre el éxodo. El mar huye y los montes saltan como carneros. La roca se vuelve estanque.
+?¿Qué hechos resume?
+?¿Por qué tiembla la tierra?
+?¿Qué cosa dura podría Dios volver fuente?
+#115 No a nosotros
+1-8|«No á nosotros, oh Jehová, no á nosotros, sino á tu nombre da gloria». Los ídolos tienen boca y no hablan. «Como ellos son los que los hacen».
+9-18|Israel, sacerdotes y todos los que temen a Dios: confiad.
+?¿A quién se debe la gloria?
+?¿Qué les pasa a quienes confían en ídolos?
+?¿Buscas reconocimiento por algo que recibiste?
+#116 Amo a Jehová
+1-11|«Rodeáronme los dolores de la muerte», y Dios inclinó a él su oído.
+12-19|«¿Qué pagaré á Jehová por todos sus beneficios para conmigo?». Tomará la copa de la salvación: responde recibiendo más.
+?¿Por qué ama a Dios?
+?¿Cómo responde?
+?¿Cómo agradeces algo que no puedes pagar?
+#117 El más corto
+1-2|Dos versículos para todas las naciones. Pablo lo cita en Romanos 15:11 al hablar de los no judíos.
+?¿A quiénes invita?
+?¿Qué dos cualidades de Dios menciona?
+?¿Podrías aprenderlo hoy de memoria?
+#118 La piedra desechada
+1-18|«Mejor es esperar en Jehová que esperar en hombre». Lo empujaron para que cayese, y Dios lo ayudó.
+19-29|«La piedra que desecharon los edificadores, ha venido á ser cabeza del ángulo». Jesús se la aplica (Marcos 12:10). «Este es el día que hizo Jehová».
+?¿Quién fue rechazado y qué ocurrió?
+?¿Cuándo gritó la gente estas palabras a Jesús?
+?¿Qué rechazo tuyo ha usado Dios?
+#119 Amor por la palabra
+1-88|Veintidós estrofas, una por letra hebrea. No es un elogio de reglas frías, sino amor por quien habla: «En mi corazón he guardado tus dichos, para no pecar contra ti». También hay lágrimas: «Abatida hasta el polvo está mi alma».
+89-176|«Lámpara es á mis pies tu palabra, y lumbrera á mi camino»: luz para el paso siguiente, no para todo el recorrido. Acaba con humildad: «Yo anduve errante como oveja extraviada».
+?¿Qué nombres da a la enseñanza de Dios?
+?¿Qué hace el salmista cuando sufre?
+?¿Qué versículo podrías guardar en el corazón esta semana?
+#120 Lejos de casa
+1-7|Primero de los quince cánticos de las gradas, quizá cantados al subir a Jerusalén. Vive entre mentirosos: «Yo soy pacífico: mas ellos, así que hablo, me hacen guerra».
+?¿Qué le duele?
+?¿Desde dónde empieza el camino?
+?¿Dónde te sientes extranjero?
+#121 Alzaré mis ojos a los montes
+1-2|«Mi socorro viene de Jehová, que hizo los cielos y la tierra»: no de los montes.
+3-8|El que guarda no se duerme. Guarda la salida y la entrada.
+?¿De dónde no viene la ayuda?
+?¿Qué palabra se repite?
+?¿Qué viaje o cambio necesitas poner bajo su cuidado?
+#122 Paz para Jerusalén
+1-5|«Yo me alegré con los que me decían: Á la casa de Jehová iremos».
+6-9|«Pedid la paz de Jerusalem». Por amor a hermanos y amigos.
+?¿Qué alegra al peregrino?
+?¿Qué pide y por quién?
+?¿Oras por la paz de los dos lados de un conflicto?
+#123 Los ojos en sus manos
+1-4|Como los siervos miran la mano de su señor. Están hartos de desprecio.
+?¿Qué compara?
+?¿De qué están cansados?
+?¿Qué desprecio podrías llevar a Dios hoy?
+#124 Si no fuera por Dios
+1-5|«Á no haber estado Jehová por nosotros». Los habrían tragado vivos.
+6-8|«Nuestra alma escapó cual ave del lazo de los cazadores».
+?¿Qué peligros recuerda?
+?¿Con qué se compara?
+?¿Cómo completarías la frase «si no fuera por Dios»?
+#125 Rodeados
+1-5|Como los montes rodean a Jerusalén, así Dios a su pueblo. Pide bien para los buenos y paz.
+?¿Qué da seguridad?
+?¿Qué peligro evita el versículo 3?
+?¿Qué te rodea hoy, además de tus problemas?
+#126 Los que siembran con lágrimas
+1-3|Al volver del exilio, «seremos como los que sueñan».
+4-6|«Los que sembraron con lágrimas, con regocijo segarán». Siguen sembrando mientras lloran.
+?¿Qué recuerdan y qué piden todavía?
+?¿Qué hacen con sus lágrimas?
+?¿Qué puedes sembrar aunque estés triste?
+#127 Si Jehová no edificare la casa
+1-2|«En vano trabajan los que la edifican». Madrugar con ansiedad no añade nada.
+3-5|Los hijos son herencia y no logro. Quien no los tiene no vale menos.
+?¿Qué tres esfuerzos pueden ser vanos?
+?¿Condena el trabajo o la ansiedad?
+?¿Qué estás construyendo sin contar con Dios?
+#128 Alrededor de la mesa
+1-6|Trabajo, comida y familia alrededor de la mesa. Es un cuadro de bendición, no una promesa idéntica para todos. Termina deseando paz para el pueblo entero.
+?¿Qué bendiciones son cotidianas?
+?¿Cómo se amplía al final?
+?¿Qué puedes agradecer de tu mesa?
+#129 Araron sobre mis espaldas
+1-8|«Mucho me han angustiado desde mi juventud». Una vida marcada por abusos y no vencida. Dios cortó las coyundas.
+?¿Qué imagen usa para el sufrimiento?
+?¿Qué hizo Dios?
+?¿A quién conoces que haya resistido mucho?
+#130 De los profundos
+1-4|«De los profundos, oh Jehová, á ti clamo». «Jah, si mirares á los pecados, ¿quién, oh Señor, podrá mantenerse? Empero hay perdón cerca de ti».
+5-8|Espera más que los centinelas a la mañana.
+?¿Desde dónde clama?
+?¿Qué descubre de Dios?
+?¿Qué amanecer estás esperando?
+#131 Como un niño destetado
+1-3|«No anduve en grandezas». El niño destetado ya no busca a su madre por la leche, sino por estar con ella.
+?¿A qué renuncia?
+?¿Qué imagen de Dios sugiere?
+?¿Buscas a Dios por lo que da o por él mismo?
+#132 Una lámpara para el ungido
+1-10|David no quería descansar hasta hallar lugar para Dios.
+11-18|Dios responde con un juramento más grande. «A sus pobres saciaré de pan».
+?¿Qué prometió David y qué promete Dios?
+?¿Quiénes reciben pan?
+?¿Qué deseo de honrar a Dios tienes pendiente?
+#133 Hermanos juntos
+1-3|«¡Mirad cuán bueno y cuán delicioso es habitar los hermanos igualmente en uno!». Es como aceite y como rocío: baja, se recibe y se extiende.
+?¿Con qué se compara la unidad?
+?¿Qué envía Dios allí?
+?¿Qué puedes hacer por la unidad de tu familia o iglesia?
+#134 Los del turno de noche
+1-3|Bendición para quienes sirven de noche en el templo. Último cántico de las gradas: los que suben bendicen, y son bendecidos.
+?¿A quiénes se dirige?
+?¿Cómo circula la bendición?
+?¿Quién trabaja de noche para que otros descansen?
+#135 Alabad su nombre
+1-14|Une creación e historia. Dios hace todo lo que quiere, y elige a un pueblo.
+15-21|Otra burla de los ídolos.
+?¿Qué ha hecho Dios?
+?¿Qué no pueden hacer los ídolos?
+?¿Qué ídolo moderno ve y oye menos de lo que promete?
+#136 Para siempre es su misericordia
+1-9|Veintiséis veces se responde: «porque para siempre es su misericordia». La creación misma nace de ella.
+10-26|También la historia y el pan de cada día: «el que da mantenimiento á toda carne».
+?¿Qué efecto tiene repetirlo?
+?¿Qué acciones incluye?
+?¿Escribirías tres líneas propias con esa respuesta?
+#137 Junto a los ríos de Babilonia
+1-6|Les piden que canten para divertirse. «¿Cómo cantaremos canción de Jehová en tierra de extraños?».
+7-9|El final es espantoso: desea a los hijos de Babilonia lo que hicieron con los suyos. La Biblia deja oír el grito de la víctima, no lo convierte en mandato.
+?¿Por qué no pueden cantar?
+?¿Qué revela el versículo final sobre lo que sufrieron?
+?¿Cómo puedes escuchar un dolor tan grande sin justificar la venganza?
+#138 El Alto mira al humilde
+1-6|«Porque el alto Jehová atiende al humilde; mas al altivo mira de lejos».
+7-8|«Jehová cumplirá por mí… no dejarás la obra de tus manos».
+?¿A quién atiende Dios?
+?¿Qué confía el salmista?
+?¿Qué obra tuya sin terminar pones en sus manos?
+#139 Me has examinado y conocido
+1-12|Dios conoce el sentarse y el levantarse. «¿Adónde me iré de tu espíritu?». Ni las tinieblas lo esconden.
+13-24|Formado en el vientre con cuidado. Tras una petición contra los malos, se vuelve hacia sí mismo: «Examíname, oh Dios, y conoce mi corazón».
+?¿Qué sabe Dios de él?
+?¿Le asusta o lo consuela?
+?¿Te atreves a orar los versículos 23 y 24?
+#140 Lengua de serpiente
+1-8|Pide ser guardado de violentos y de lazos ocultos.
+9-13|«Yo sé que hará Jehová el juicio del afligido, el derecho de los menesterosos».
+?¿De qué pide protección?
+?¿Qué sabe con certeza?
+?¿Qué trampa conviene evitar?
+#141 Guarda a mi boca
+1-4|«Pon, oh Jehová, guarda á mi boca». Su oración sube como incienso.
+5-10|Prefiere que el justo lo corrija antes que el halago del malo.
+?¿Qué peligros ve en sí mismo?
+?¿A quién acepta que lo corrija?
+?¿Qué palabra habrías querido frenar?
+#142 En la cueva
+1-7|«No hay quien me conozca; no tuve refugio, no hay quien volviese por mi vida». Le dice a Dios su queja. «Saca mi alma de la cárcel para que alabe tu nombre».
+?¿Cómo se siente?
+?¿Qué hace con su queja?
+?¿Quién a tu alrededor diría «no hay quien me conozca»?
+#143 Como tierra seca
+1-6|«No entres en juicio con tu siervo; porque no se justificará delante de ti ningún viviente». Pablo lo recoge en Romanos 3:20.
+7-12|«Hazme saber el camino por donde ande». Pide que el buen Espíritu lo guíe.
+?¿Qué reconoce de sí?
+?¿Qué cosas pide aprender?
+?¿Qué decisión necesita hoy guía?
+#144 Un soplo y una nación feliz
+1-11|«Oh Jehová, ¿qué es el hombre, para que de él conozcas?». Un guerrero sabe que es breve como la sombra.
+12-15|Sueña con hijos fuertes, graneros llenos y plazas sin gritos de alarma.
+?¿Qué reconoce el rey?
+?¿Qué desea para su pueblo?
+?¿Cómo sería una ciudad «sin alarma» hoy?
+#145 Grande y cercano
+1-13|Último salmo alfabético de David. «Clemente y misericordioso es Jehová, lento para la ira».
+14-21|«Sostiene Jehová á todos los que caen». «Cercano está Jehová á todos los que le invocan».
+?¿Qué rasgos de Dios enumera?
+?¿A quiénes sostiene?
+?¿Qué parte leerías a alguien que ha caído?
+#146 No confiéis en príncipes
+1-4|Sale su espíritu y perecen sus planes.
+5-10|Dios hace justicia, da pan, suelta presos, abre ojos, guarda al extranjero, al huérfano y a la viuda. Es casi la agenda de Jesús en Lucas 4.
+?¿Por qué no confiar en príncipes?
+?¿A quiénes cuida Dios?
+?¿En qué líder pones demasiada esperanza?
+#147 Cuenta estrellas y venda heridas
+1-11|«Él sana á los quebrantados de corazón, y liga sus heridas. Él cuenta el número de las estrellas»: las dos cosas, el mismo Dios.
+12-20|Nieve como lana y palabra que derrite el hielo.
+?¿Qué dos escalas aparecen juntas?
+?¿En qué no se deleita Dios?
+?¿Qué herida necesita ser vendada?
+#148 Toda la creación
+1-6|Desde los cielos: ángeles, sol, estrellas.
+7-14|Desde la tierra: monstruos marinos, granizo, ganado, reyes, jóvenes y viejos.
+?¿Quiénes alaban y en qué orden?
+?¿Qué lugar tiene el ser humano?
+?¿Con qué parte de la creación te unirías hoy?
+#149 Canto y espada
+1-5|«Porque Jehová toma contentamiento con su pueblo; hermoseará á los humildes con salud».
+6-9|Alabanza en la boca y espada en la mano. Este lenguaje se ha usado para justificar violencia; el Nuevo Testamento habla de la espada del Espíritu, que es la palabra de Dios (Efesios 6:17).
+?¿Qué siente Dios por su pueblo?
+?¿Cómo leer hoy los versículos 6 a 9?
+?¿Crees que Dios se complace en ti?
+#150 Todo lo que respira
+1-5|Trompeta, salterio, danza, címbalos. Diez veces «alabadle».
+6|«Todo lo que respira alabe á JAH. Aleluya». El libro que pasó por tantas lágrimas termina en música.
+?¿Dónde, por qué y con qué se alaba?
+?¿Qué dice de los Salmos que terminen así?
+?¿Cómo sería tu alabanza hoy, con lo que tienes?
