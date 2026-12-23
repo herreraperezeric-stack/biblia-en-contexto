@@ -589,7 +589,7 @@ function pintaTexto(todo){const c=biblia?.[pos[0]]?.[pos[1]],e=BASE.find(s=>s.id
  $('lec').innerHTML=v.map(x=>`<p><sup>${E(x[0])}</sup>${E(x[1])}</p>`).join('');$('load').hidden=!!c&&!todo;
  $('falta').innerHTML=(c?'':E(v.length?U.part:U.nochap)+` <a href="${url}" style="color:var(--v2)">${E(U.online)}</a>. `)+(e?`<a href="#${e.id}" style="color:var(--v2)">${E(U.scene)}</a>`:'')}
 const COM={};let carga=0;
-async function traeCom(){const b=pos[0],n=++carga;if(!(b in COM)){try{const x=await fetch('com/'+b+'.json');COM[b]=x.ok?await x.json():{}}catch{return}}if(pos&&n===carga){comenta();guia()}}
+async function traeCom(){const b=pos[0],n=++carga;if(!(b in COM)){try{const x=await fetch('com/'+b+'.json');COM[b]=x.ok?await x.json():{}}catch{return}}if(pos&&n===carga){comenta();guia();autores()}}
 const inc=()=>lang==='es'&&COM[pos[0]]?.[pos[1]]||null;
 function guia(){const x=inc(),a=(ls.get('e-'+K())||{}).a||[];$('guia').hidden=!x;$('gq').innerHTML=x?x.q.map((q,i)=>`<div><label for="g${i}">${E(q)}</label><textarea id="g${i}" placeholder="${E(U.ph)}">${E(a[i]||'')}</textarea></div>`).join(''):''}
 let tg;$('gq').oninput=()=>{const k='e-'+K(),o={a:[...$('gq').querySelectorAll('textarea')].map(x=>x.value),at:Date.now()};ls.set(k,o);clearTimeout(tg);tg=setTimeout(()=>push(k,{json:JSON.stringify(o)}),900)};
@@ -598,10 +598,11 @@ $('bc').onclick=async()=>{if(!sample||ocup.c)return;const k=`c-${K()}-${lang}`,c
  try{const r=await sample.json(`Escribe un comentario bíblico de ${ct} en ${LANGS[lang]}. Devuelve solo un JSON: [["1-3","comentario"],...], entre 6 y 12 entradas que cubran todo el capítulo en orden. Cada comentario, de 30 a 70 palabras: sentido en su contexto histórico y literario, y términos hebreos o griegos solo si ayudan. Distingue dato de interpretación, presenta con justicia las lecturas de distintas tradiciones cristianas y respeta al judaísmo. No atribuyas ideas a autores concretos ni inventes fuentes.${tx?'\nTexto: '+JSON.stringify(tx):''}`);
   if(!Array.isArray(r)||!r.length)throw 0;const o=r.map(x=>[String(x?.[0]??''),String(x?.[1]??'')]);ls.set(k,o);push(k,{json:JSON.stringify(o)})}catch{mal=1}
  ocup.c=0;if(pos){comenta();if(mal)$('bc').textContent=U.err}};
-function autores(){const V=VER[K()]||{};
+const PAD=()=>({...COM[pos[0]]?.[pos[1]]?.p,...VER[K()]});
+function autores(){const V=PAD();
  const card=a=>{const k=`k-${K()}-${a[0]}-${lang}`,s=ls.get(k),v=V[a[0]];let x='';
   if(s)x=s.t?`<p>${E(s.t)}</p><div class="small">${E(U.srcs)}: ${(s.s||[]).filter(q=>/^https?:\/\//.test(q.url)).map(q=>`<a href="${E(q.url)}">${E(q.title||q.url)}</a>`).join(' · ')}</div>`:`<p class="small">${E(U.none)}</p>`;
-  else if(v)x=`<p>${E(v[0])}</p><div class="small"><a href="${E(v[2])}">${E(v[1])}</a></div>`;
+  else if(v)x=`<p>${v[3]?`<b>v. ${E(v[3])}</b> `:''}${E(v[0])}</p><div class="small"><a href="${E(v[2])}">${E(v[1])}</a></div>`;
   return `<article><h3>${E(a[1])} <span>${E(a[2])}</span></h3>${x}<button data-a="${a[0]}"${busca&&!ocup[k]?'':' disabled'}>${E(ocup[k]?U.looking:s||v?U.again:U.find)}</button></article>`};
  $('autores').innerHTML=[0,1].map(g=>`<h2>${E(g?U.modern:U.fathers)}</h2><div class="au">${AUT.filter(a=>a[3]===g).map(card).join('')}</div>`).join('');
  $('btodos').disabled=!busca||!!ocup.todos;$('bpara').hidden=!ocup.todos;$('ps').textContent=busca?'':U.nosearch}
@@ -613,7 +614,7 @@ Si no encuentras una fuente fiable de este autor sobre este capítulo, responde 
   if(o.t||!VER[kk]?.[id]){ls.set(k,o);push(k,{json:JSON.stringify(o)})}}catch(e){mal=e?.code||1}
  delete ocup[k];if(pos){autores();if(mal)$('ps').textContent=U.err}return !mal}
 $('autores').onclick=e=>{const a=e.target.dataset.a;if(a&&busca)consulta(a)};
-$('btodos').onclick=async()=>{if(!busca||ocup.todos)return;const aqui=K();ocup.todos=1;para=false;autores();for(const a of AUT){if(para||!pos||K()!==aqui)break;if(ls.get(`k-${aqui}-${a[0]}-${lang}`)||VER[aqui]?.[a[0]])continue;if(!await consulta(a[0]))break}delete ocup.todos;if(pos){const m=$('ps').textContent;autores();if(m)$('ps').textContent=m}};
+$('btodos').onclick=async()=>{if(!busca||ocup.todos)return;const aqui=K();ocup.todos=1;para=false;autores();for(const a of AUT){if(para||!pos||K()!==aqui)break;if(ls.get(`k-${aqui}-${a[0]}-${lang}`)||PAD()[a[0]])continue;if(!await consulta(a[0]))break}delete ocup.todos;if(pos){const m=$('ps').textContent;autores();if(m)$('ps').textContent=m}};
 $('bpara').onclick=()=>{para=true;$('bpara').hidden=true};
 $('lib').innerHTML=LB.map(l=>`<option value="${l[0]}">${l[1]}</option>`).join('');
 $('lib').onchange=e=>ir(e.target.value,1);$('cap').onchange=e=>ir(pos[0],e.target.value);

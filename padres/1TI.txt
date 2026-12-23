@@ -1,0 +1,25 @@
+#1
+ign|5|La fe es el comienzo y el amor es la meta. Las dos cosas juntas son Dios en nosotros.|Carta a los Efesios|https://historicalchristian.faith/by_father.php?file=Ignatius%2520of%2520Antioch%2FEpistle%2520to%2520the%2520Ephesians.html
+ire|4|Hay enseñanzas muy bien adornadas que solo levantan dudas y arrastran a los sencillos. Por eso escribe su gran obra.|Contra las herejías, libro 1|https://historicalchristian.faith/by_father.php?file=Irenaeus%2FIrenaeus%2520Against%2520Heresies%2520Book%25201.html
+cri|15|Pablo se pone como ejemplo: si hubo misericordia para un perseguidor, nadie debe desesperar.|Homilías sobre 1 Timoteo, homilía 4|https://historicalchristian.faith/by_father.php?file=John%2520Chrysostom%2FHomilies%2FOn%25201%2520Timothy%2FHomily%25204.html
+agu|15|Cristo no tuvo otro motivo para venir. Si no hubiera enfermos no haría falta médico, y el enfermo era el mundo entero.|Sermón 175|https://historicalchristian.faith/by_father.php?file=Augustine%2520of%2520Hippo%2FSermons%2FSermon%2520175.html
+#2
+ire|5|Nos habíamos hecho enemigos al desobedecer. Haciéndose hombre, el Señor nos devolvió la amistad con Dios.|Contra las herejías, libro V|https://historicalchristian.faith/by_father.php?file=Irenaeus%2FIrenaeus%2520Against%2520Heresies%2520Book%25205.html
+cri|4|Si hay que orar hasta por los que no creen, qué grave es orar contra un hermano.|Homilías sobre 1 Timoteo, homilía 6|https://historicalchristian.faith/by_father.php?file=John%2520Chrysostom%2FHomilies%2FOn%25201%2520Timothy%2FHomily%25206.html
+agu|5|Para ser puente entre Dios y nosotros tenía que ser las dos cosas: Dios y hombre sin pecado.|Enquiridion|https://www.newadvent.org/fathers/1302.htm
+#3
+ire|15|Conocemos la salvación por quienes anunciaron primero el evangelio y luego lo escribieron: ese es el fundamento de nuestra fe.|Contra las herejías, libro III|https://historicalchristian.faith/by_father.php?file=Irenaeus%2FIrenaeus%2520Against%2520Heresies%2520Book%25203.html
+cri|16|Nadie vio a Dios en su esencia, ni los ángeles. Se dejó ver cuando se vistió de nuestra carne.|Homilías sobre Juan, homilía 15|https://historicalchristian.faith/by_father.php?file=John%2520Chrysostom%2FHomilies%2FOn%2520John%2FHomily%252015.html
+agu|16|La Navidad y la Epifanía celebran lo mismo: Cristo se deja ver, primero en su pueblo y después ante las naciones.|Sermón 204, sección 1|https://historicalchristian.faith/by_father.php?file=Augustine%2520of%2520Hippo%2FSermons%2FSermon%2520204.html
+#4
+ign|10|Quien vive por el Espíritu hace de lo cotidiano algo espiritual, porque todo lo hace en Jesucristo.|Carta a los Efesios|https://historicalchristian.faith/by_father.php?file=Ignatius%2520of%2520Antioch%2FEpistle%2520to%2520the%2520Ephesians.html
+cri|8|El ejercicio del cuerpo aprovecha poco y por poco tiempo. Entrena el alma, que da fruto ahora y siempre.|Homilías sobre 1 Timoteo, homilía 12|https://historicalchristian.faith/by_father.php?file=John%2520Chrysostom%2FHomilies%2FOn%25201%2520Timothy%2FHomily%252012.html
+agu|12|El mal pastor daña al rebaño con su mal ejemplo: hasta una oveja fuerte se desvía al verlo.|Sermón 46|https://historicalchristian.faith/by_father.php?file=Augustine%2520of%2520Hippo%2FSermons%2FSermon%252046.html
+#5
+cri|8|Quien no ayuda ni a los suyos desmiente con hechos la fe que confiesa.|Homilías sobre Juan, homilía 82|https://historicalchristian.faith/by_father.php?file=John%2520Chrysostom%2FHomilies%2FOn%2520John%2FHomily%252082.html
+agu|8|Pablo lo aprendió del Maestro, que en la cruz se ocupó de que su madre quedara cuidada.|Tratados sobre el evangelio de Juan, tratado 119|https://historicalchristian.faith/by_father.php?file=Augustine%2520of%2520Hippo%2FTRACTATES%2520ON%2520JOHN%2FTractate%2520119.html
+#6
+ign|3|Aguanta firme como un yunque golpeado. Es de gran atleta recibir golpes y vencer.|Carta a Policarpo|https://historicalchristian.faith/by_father.php?file=Ignatius%2520of%2520Antioch%2FEpistle%2520to%2520Polycarp.html
+ire|20|Cita el caso de Simón y los suyos: a eso llama «falsamente llamada ciencia».|Contra las herejías, libro I|https://historicalchristian.faith/by_father.php?file=Irenaeus%2FIrenaeus%2520Against%2520Heresies%2520Book%25201.html
+cri|8|Comida que alimente y ropa que cubra: con eso basta. Lo que sobra pesa.|Homilías sobre 1 Timoteo, homilía 17|https://historicalchristian.faith/by_father.php?file=John%2520Chrysostom%2FHomilies%2FOn%25201%2520Timothy%2FHomily%252017.html
+agu|10|La avaricia es raíz de todos los males, y el amor es raíz de todos los bienes.|Sermón 179A|https://historicalchristian.faith/by_father.php?file=Augustine%2520of%2520Hippo%2FSermons%2FSermon%2520179A.html

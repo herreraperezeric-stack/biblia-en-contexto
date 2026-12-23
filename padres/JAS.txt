@@ -1,0 +1,15 @@
+#1
+cri|12|No vemos las coronas que esperan a quien vive bien, pero valen más que cualquier premio.|La naturaleza incomprensible de Dios|https://catholiclibrary.org/library/view?docId=Fathers-OR/John_Chrysostom__De_incomprehensibili_dei_natura.gr.html;chunk.id=00000013
+agu|5|Dios da sabiduría con generosidad a quien la pide de verdad, con el deseo que merece algo tan grande.|La naturaleza y la gracia, capítulo 19|https://historicalchristian.faith/by_father.php?file=Augustine%2520of%2520Hippo%2FOn%2520Nature%2520and%2520Grace%252C%2520Against%2520Pelagius.html
+#2
+cle|21|Abraham fue bendecido porque su fe obró con justicia. Isaac se entregó confiado, y Jacob dejó su tierra con humildad.|Primera carta a los Corintios (1 Clemente)|https://historicalchristian.faith/by_father.php?file=Clement%2520of%2520Rome%2FFirst%2520Epistle%2520to%2520the%2520Corinthians.html
+cri|26|La fe sin obras está muerta, y las obras sin fe también. El edificio se sujeta por los dos lados.|Homilías sobre Génesis, homilía 2|https://historicalchristian.faith/by_father.php?file=John%2520Chrysostom%2FHomilies%2520on%2520Genesis.html
+agu|10-13|Nadie se salvaría si solo contara la ley entera. Por eso añade enseguida que la misericordia triunfa sobre el juicio.|Los méritos y el perdón de los pecados, libro 2, capítulo 3|https://historicalchristian.faith/by_father.php?file=Augustine%2520of%2520Hippo%2FOn%2520the%2520Merits%2520and%2520Forgiveness%2520of%2520Sins%252C%2520and%2520on%2520the%2520Baptism%2520of%2520Infants%2FBook%25202.html
+#3
+agu|2|Todos fallamos en muchas cosas. Aun conociendo los dos mandamientos, nos falta aprender a amar de verdad.|El espíritu y la letra, capítulo 64|https://historicalchristian.faith/by_father.php?file=Augustine%2520of%2520Hippo%2FOn%2520the%2520Spirit%2520and%2520the%2520Letter.html
+#4
+ign|6|No nos opongamos con soberbia a quienes nos guían: quien se aparta de la comunidad ya se ha juzgado a sí mismo.|Carta a los Efesios|https://historicalchristian.faith/by_father.php?file=Ignatius%2520of%2520Antioch%2FEpistle%2520to%2520the%2520Ephesians.html
+cle|6|Unámonos a los humildes, que son los que reciben gracia, y dejémonos de murmurar.|Primera carta a los Corintios (1 Clemente), capítulo 30|https://historicalchristian.faith/by_father.php?file=Clement%2520of%2520Rome%2FFirst%2520Epistle%2520to%2520the%2520Corinthians.html
+agu|6|Teme más por quien tiene mucho de que presumir: cuanto más virtuoso, más cuidado con el orgullo.|La santa virginidad|https://historicalchristian.faith/by_father.php?file=Augustine%2520of%2520Hippo%2FOf%2520Holy%2520Virginity.html
+#5
+cri|17|Elías era de la misma pasta que nosotros. Si sufrió lo mismo, también podemos imitar su fe.|Homilías sobre las estatuas, homilía 1|https://historicalchristian.faith/by_father.php?file=John%2520Chrysostom%2FHomilies%2FConcerning%2520the%2520Statues%2FHomily%25201.html
