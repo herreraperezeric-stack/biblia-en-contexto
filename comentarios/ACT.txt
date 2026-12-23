@@ -108,7 +108,7 @@
 ?¿Sabes corregir sin avergonzar?
 #19 Éfeso revuelta
 1-20|Queman libros de magia muy valiosos. Unos usan el nombre de Jesús sin conocerlo y salen huyendo.
-21-41|Los plateros temen por su negocio y lo disfrazan de religión. «Los más no sabían por qué se habían juntado».
+21-40|Los plateros temen por su negocio y lo disfrazan de religión. «Los más no sabían por qué se habían juntado».
 ?¿Qué cuesta el cambio a los creyentes?
 ?¿Qué defienden los plateros en realidad?
 ?¿Qué interés económico choca con tu fe?
@@ -144,7 +144,7 @@
 ?¿Qué estás dejando para cuando tengas oportunidad?
 #25 A César apelo
 1-12|Quieren matarlo en el camino. «Á César apelo».
-13-27|Festo no sabe qué escribir: todo trata «de cierto Jesús, difunto, el cual Pablo afirmaba que estaba vivo». Un resumen perfecto dicho por quien no lo entiende.
+13-27|Festo no sabe qué escribir: todo trata «de un cierto Jesús, difunto, el cual Pablo afirmaba que estaba vivo». Un resumen perfecto dicho por quien no lo entiende.
 ?¿Por qué apela Pablo?
 ?¿Cómo resume Festo el asunto?
 ?¿Cómo lo resumirías tú?
