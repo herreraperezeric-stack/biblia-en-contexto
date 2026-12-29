@@ -1,0 +1,14 @@
+/* Solo en la página web: márgenes del iPhone, tarjeta de instalación y avisos */
+@media(max-width:759px){
+  #vis{padding-bottom:calc(7px + env(safe-area-inset-bottom,0px))}
+  body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px));padding-inline:env(safe-area-inset-left,0px) env(safe-area-inset-right,0px)}
+}
+dialog .in{padding-bottom:calc(28px + env(safe-area-inset-bottom,0px))}
+#ins{padding-right:8px;gap:8px}#ins span{flex:1}#ins button{flex:none;font-size:15px}
+#ins .pri{background:#00697a;color:#fff;padding:10px 16px}#ins .x{background:none;color:var(--v2);width:44px;padding:0;font-size:22px}
+#insD ol{list-style:none;margin:0 0 18px;padding:0;counter-reset:p}
+#insD li{display:flex;gap:14px;align-items:center;border-top:1px solid var(--line);padding:14px 0;counter-increment:p;line-height:1.4}
+#insD li::before{content:counter(p);flex:none;width:34px;height:34px;border-radius:50%;background:var(--gran);color:#fff;font-weight:700;display:grid;place-items:center}
+#insD li svg{width:30px;height:30px;flex:none;margin-left:auto;color:var(--v2)}
+#act{display:flex;justify-content:center;align-items:center;gap:14px;background:#00697a;color:#fff;padding:8px 18px;flex-wrap:wrap}#act[hidden]{display:none}#act button{background:#fff;color:#00525e;min-height:44px}
+.avi select{font:600 18px var(--ui);background:var(--rose);color:var(--ink);border:0;border-radius:14px;padding:10px 14px;min-height:46px}.avi .ira{margin:0;min-height:46px}

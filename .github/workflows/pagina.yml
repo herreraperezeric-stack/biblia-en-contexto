@@ -1,0 +1,55 @@
+name: Página web
+# Arma la página para iPhone, la prueba y la abre al público (Settings, Pages, Source: GitHub Actions).
+on:
+  push:
+    branches: [main]
+    paths: ['web/**', 'pagina/**', '.github/workflows/pagina.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  safari:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install -q playwright && playwright install --with-deps webkit > /dev/null
+      - run: python3 pagina/prueba.py webkit
+
+  iphone:
+    runs-on: macos-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install -q selenium && sudo safaridriver --enable
+      - run: python3 pagina/iphone.py
+
+  abrir:
+    needs: [safari, iphone]
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.sube.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: activa
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          T=$(gh api "repos/$GITHUB_REPOSITORY/pages" -q .build_type 2>/dev/null || true)
+          if [ "$T" = workflow ]; then echo "si=si" >> "$GITHUB_OUTPUT"; else echo "::warning::La página todavía no está activada: Settings, Pages, Source: GitHub Actions."; fi
+      - if: steps.activa.outputs.si
+        run: python3 pagina/arma.py _site
+      - if: steps.activa.outputs.si
+        uses: actions/upload-pages-artifact@v3
+        with: { path: _site }
+      - if: steps.activa.outputs.si
+        id: sube
+        uses: actions/deploy-pages@v4

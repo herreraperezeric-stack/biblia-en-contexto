@@ -2,7 +2,7 @@
 (() => {
   const $ = i => document.getElementById(i);
   const VEL = [.8, 1, 1.25, 1.5]; const nat = () => window.Android?.habla ? window.Android : null, syn = window.speechSynthesis;
-  let api = {}, P = [], i = 0, suena = false, turno = 0, clave = '', manual = 0;
+  let api = {}, P = [], hablando = null, i = 0, suena = false, turno = 0, clave = '', manual = 0;
   const vel = () => VEL.includes(api.ls.get('vel')) ? api.ls.get('vel') : 1;
   // «JEHOVÁ» se leería letra por letra; las frases largas se parten porque algunos navegadores las cortan
   const limpia = t => t.replace(/[A-ZÁÉÍÓÚÑ]{2,}/g, (m, k) => m[0] + m.slice(1).toLowerCase()).replace(/[ʼ[\]]/g, '').replace(/\s+/g, ' ').trim();
@@ -20,10 +20,10 @@
     if (n !== turno || !suena) return; if (i >= P.length) return acaba();
     marca(); const u = new SpeechSynthesisUtterance(P[i].t), { v } = voces(); u.lang = v?.lang || 'es-MX'; if (v) u.voice = v; u.rate = vel();
     u.onend = () => { if (n === turno && suena) { i++; dice(n); } }; u.onerror = e => { if (n === turno && !/interrupted|canceled/.test(e.error)) falla(e.error === 'not-allowed' ? 'El navegador no dejó empezar. Toca otra vez.' : 'No se pudo leer en voz alta en este dispositivo.'); };
-    syn.speak(u);
+    hablando = u; syn.speak(u); // se guarda la referencia: si no, Safari puede perder el aviso de que terminó
   }
   function calla() { turno++; suena = false; if (nat()) nat().calla(); else syn?.cancel(); boton(); }
-  function sigue() { const n = ++turno; suena = true; boton(); if (nat()) { marca(); nat().habla(JSON.stringify(P.map(x => x.t)), i, vel()); } else { syn.cancel(); setTimeout(() => dice(n), 60); } }
+  function sigue() { const n = ++turno; suena = true; boton(); if (nat()) { marca(); nat().habla(JSON.stringify(P.map(x => x.t)), i, vel()); } else if (syn.speaking || syn.pending) { syn.cancel(); setTimeout(() => dice(n), 60); } else dice(n); }
   function falla(m) { calla(); $('vozT').textContent = m; $('barV').classList.add('fin'); $('vozN').hidden = true; }
   function acaba() { calla(); document.querySelectorAll('#lec .oye').forEach(e => e.classList.remove('oye')); $('vozT').textContent = `Terminó ${api.cita()}`; const s = api.sigue(); $('barV').classList.add('fin'); $('vozN').hidden = !s; $('vozN').textContent = s ? `Escuchar ${s}` : ''; }
   function cierra() { calla(); $('barV').hidden = true; document.body.classList.remove('oyendo'); document.querySelectorAll('#lec .oye').forEach(e => e.classList.remove('oye')); P = []; clave = ''; }
