@@ -2,7 +2,7 @@ name: Página web
 # Arma la página para iPhone, la prueba y la abre al público (Settings, Pages, Source: GitHub Actions).
 on:
   push:
-    branches: [main]
+    branches: [main, pagina-web]
     paths: ['web/**', 'pagina/**', '.github/workflows/pagina.yml']
   workflow_dispatch:
 permissions:
