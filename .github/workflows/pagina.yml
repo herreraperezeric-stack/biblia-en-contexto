@@ -18,7 +18,7 @@ jobs:
       - run: python3 pagina/prueba.py webkit
 
   iphone:
-    runs-on: macos-latest
+    runs-on: macos-15
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
@@ -28,7 +28,7 @@ jobs:
       - run: python3 pagina/iphone.py
 
   abrir:
-    needs: [safari, iphone]
+    needs: safari
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     permissions:
