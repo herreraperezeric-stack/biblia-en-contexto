@@ -12,6 +12,8 @@
     { id: 'BLM', s: 'BLM', n: 'Santa Biblia libre para el mundo', d: 'Español de España. Sus autores la siguen revisando, así que puede cambiar.', c: 'Dominio público.', u: 'https://github.com/kahunapule/spablm', b: 4215526 },
     { id: 'RV65', s: 'RV1865', n: 'Reina-Valera 1865', d: 'Castellano antiguo, anterior a la 1909, con la ortografía puesta al día.', c: 'Dominio público.', b: 4134488 }
   ];
+  // con derechos reservados: no se incluyen; se abre el mismo capítulo en YouVersion, donde están autorizadas
+  const FUERA = [['Dios Habla Hoy', 'DHH', 'Lenguaje sencillo y popular.', '© Sociedades Bíblicas Unidas.', 52, 'DHH94I'], ['Reina-Valera 1960', 'RVR1960', 'La más usada en las iglesias evangélicas.', '© Sociedades Bíblicas en América Latina.', 149, 'RVR1960'], ['Nueva Versión Internacional', 'NVI', 'Español actual y cuidado.', '© Biblica, Inc.', 128, 'NVI'], ['Nueva Traducción Viviente', 'NTV', 'Español natural y directo.', '© Tyndale House Foundation.', 127, 'NTV']];
   const de = id => LISTA.find(v => v.id === id);
   const MB = b => (b / 1e6).toLocaleString('es', { maximumFractionDigits: 1 }) + ' MB';
   let api = {}, tengo = new Set(['RV']), bajando = {}, errores = {};
@@ -84,6 +86,8 @@
           : `<button class="des" data-des="${v.id}">Descargar <span>${MB(v.b)}</span></button>`;
       return `<article class="ve${act ? ' act' : ''}"><h3>${E(v.n)} <small>${E(v.s)}</small></h3><p>${E(v.d)}</p><div class="acc">${acc}</div>${errores[v.id] ? `<p class="err">${errores[v.id]}</p>` : ''}<p class="small">${E(v.c)}${l ? ` Licencia <a href="${l[1]}">${l[0]}</a>.` : ''}${v.u ? ` <a href="${v.u}">Fuente</a>` : ''}</p></article>`;
     }).join('');
+    const [b, c] = api.lugar(), cc = haciaEst(b, `${c}:1`)[0].split(':')[0];
+    $('versF').innerHTML = FUERA.map(v => `<article class="ve"><h3>${E(v[0])} <small>${v[1]}</small></h3><p>${E(v[2])}</p><a class="ira" target="_blank" rel="noopener" href="https://www.bible.com/bible/${v[4]}/${b}.${cc}.${v[5]}">Abrir ${E(api.nombre(b))} ${cc}</a><p class="small">${E(v[3])}</p></article>`).join('');
   }
   async function abre() { $('comp').open && $('comp').close(); pinta(); $('vers').showModal(); await inicio; pinta(); }
 
@@ -100,7 +104,7 @@
   let punto = null, turno = 0;
   async function compara(b, c, v, nota) {
     punto = [b, c, v]; const n = ++turno, id = actual();
-    $('compT').textContent = `${api.nombre(b)} ${c}:${v}`; $('comp').dataset.v = [b, c, v].join('|'); $('compL').innerHTML = '<p>Abriendo…</p>'; if (!$('comp').open) $('comp').showModal(); $('comp').scrollTop = 0; api.hoja(b, c, v, nota);
+    $('compT').textContent = `${api.nombre(b)} ${c}:${v}`; $('comp').dataset.v = [b, c, v].join('|'); $('compL').innerHTML = '<p>Abriendo…</p>'; if (!$('comp').open) $('comp').showModal(); $('comp').scrollTop = 0; api.hoja(b, c, v, nota); Contexto.conectados(b, c, v);
     const L = api.numeros(), i = L.findIndex(x => String(x) === String(v)); $('compA').disabled = i < 1; $('compS').disabled = i < 0 || i === L.length - 1; $('compA').onclick = () => compara(b, c, L[i - 1]); $('compS').onclick = () => compara(b, c, L[i + 1]);
     try {
       await inicio; const rv = await Strong.libro(b), v0 = parseInt(v), est = id === 'RV' ? haciaEst(b, ref(c, v)) : [ref(c, v)], enRV = id === 'RV' ? [ref(c, v)] : haciaRV(b, est[0]);

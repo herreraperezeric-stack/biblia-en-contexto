@@ -47,7 +47,7 @@
     const k = clave(b, c, v); if (k !== punto) abierta = false; punto = k; if (nota) abierta = true;
     const m = viva(k);
     $('marC').innerHTML = `<div class="cols" role="group" aria-label="Subrayar con un color">${COL.slice(1).map((n, i) => `<button data-col="${i + 1}" aria-pressed="${m?.c === i + 1}" aria-label="${n}" title="${n}"></button>`).join('')}</div>
-      <div class="acm"><button data-nota aria-expanded="${!!(abierta || m?.n)}"${abierta || m?.n ? ' hidden' : ''}>Escribir nota</button><button data-cop>Copiar</button>${m ? '<button data-qui>Quitar</button>' : ''}</div>
+      <div class="acm"><button data-nota aria-expanded="${!!(abierta || m?.n)}"${abierta || m?.n ? ' hidden' : ''}>Escribir nota</button><button data-img>Compartir</button><button data-cop>Copiar</button>${m ? '<button data-qui>Quitar</button>' : ''}</div>
       <div id="notC"${abierta || m?.n ? '' : ' hidden'}><label for="notT">Tu nota</label><textarea id="notT" placeholder="Qué te dice este versículo">${E(m?.n || '')}</textarea></div>`;
     api.ls.set('tocov', 1);
     if (nota) { $('notT').focus(); }
@@ -78,6 +78,7 @@
       const b = e.target.closest('button'), d = b?.dataset; if (!b) return;
       if (d.col) { const c = +d.col, m = viva(punto); pon(punto, { c: m?.c === c ? 0 : c, ...foto() }, true); denuevo(`[data-col="${c}"]`); }
       else if ('nota' in d) { abierta = true; $('notC').hidden = false; b.hidden = true; $('notT').focus(); }
+      else if ('img' in d) { const t = foto(), m = viva(punto), [bb, cc] = $('comp').dataset.v.split('|'); Imagen.abre({ t: t.t || m?.t || '', v: t.t ? Versiones.nombre() : m?.s || '', c: $('compT').textContent, dib: api.dibujo(bb, +cc) }); }
       else if ('cop' in d) { const t = foto(), m = viva(punto); copia(b, `«${t.t || m?.t || ''}»\n${$('compT').textContent} (${t.t ? t.s : m?.s || ''})`); }
       else if ('qui' in d) { if (viva(punto)?.n.trim() && !d.seguro) { d.seguro = 1; b.textContent = '¿Borrar también la nota? Toca otra vez'; return; } abierta = false; pon(punto, { c: 0, n: '' }, true); denuevo('[data-col]'); }
     };

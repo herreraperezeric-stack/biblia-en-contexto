@@ -18,6 +18,7 @@ public class MainActivity extends Activity {
     // Dominio interno: nunca sale a la red, se sirve desde assets.
     private static final String HOST = "appassets.androidplatform.net";
     private WebView web;
+    private Puente puente;
 
     @Override
     protected void onCreate(Bundle estado) {
@@ -40,6 +41,9 @@ public class MainActivity extends Activity {
         s.setDomStorageEnabled(true);
         s.setAllowFileAccess(false);
         s.setAllowContentAccess(false);
+        // En este WebView solo se abre la app guardada en el APK; los enlaces de fuera van al navegador.
+        puente = new Puente(this);
+        web.addJavascriptInterface(puente, "Android");
         web.setWebViewClient(new WebViewClient() {
             @Override
             public WebResourceResponse shouldInterceptRequest(WebView v, WebResourceRequest r) {
@@ -70,7 +74,45 @@ public class MainActivity extends Activity {
                 return true;
             }
         });
-        if (estado == null || web.restoreState(estado) == null) web.loadUrl("https://" + HOST + "/index.html");
+        if (estado == null || web.restoreState(estado) == null) {
+            String ruta = ruta(getIntent());
+            web.loadUrl("https://" + HOST + "/index.html" + (ruta == null ? "" : "#" + ruta));
+        }
+        Aviso.programa(this);
+    }
+
+    /** Capítulo que pide abrir el aviso diario. Solo se aceptan letras, números y guiones. */
+    private static String ruta(Intent i) {
+        String r = i == null ? null : i.getStringExtra("ruta");
+        return r != null && r.matches("[A-Za-z0-9-]{1,30}") ? r : null;
+    }
+
+    @Override
+    protected void onNewIntent(Intent i) {
+        super.onNewIntent(i);
+        String ruta = ruta(i);
+        if (ruta != null) js("document.querySelectorAll('dialog[open]').forEach(d=>d.close());location.hash='" + ruta + "'");
+    }
+
+    /** Ejecuta algo en la página desde cualquier hilo. */
+    void js(String codigo) {
+        runOnUiThread(() -> {
+            if (web != null) web.evaluateJavascript(codigo, null);
+        });
+    }
+
+    @Override
+    public void onRequestPermissionsResult(int n, String[] permisos, int[] r) {
+        super.onRequestPermissionsResult(n, permisos, r);
+        js("if(location.hash==='#plan')Plan.ver()");
+    }
+
+    @Override
+    protected void onDestroy() {
+        puente.cierra();
+        web.destroy();
+        web = null;
+        super.onDestroy();
     }
 
     @Override

@@ -113,7 +113,7 @@
       else if (d.bib) Buscar.con(d.bib);
     });
     $('fq').onsubmit = e => { e.preventDefault(); pregunta(); };
-    $('citC').onclick = e => { if (e.target.closest('a')) $('citD').close(); };
+    $('citC').onclick = e => { if (e.target.closest('a')) for (const d of document.querySelectorAll('dialog[open]')) d.close(); };
   }
-  window.Preguntas = { ini, pinta };
+  window.Preguntas = { ini, pinta, cita };
 })();
