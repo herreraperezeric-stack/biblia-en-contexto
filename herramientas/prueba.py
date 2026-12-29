@@ -34,12 +34,18 @@ def ve(*textos, seg=60):
 def toca(texto, seg=40):
     fin = time.time() + seg
     while time.time() < fin:
-        for n in re.findall(r'<node[^>]*>', pantalla()):
+        v = pantalla()
+        for n in re.findall(r'<node[^>]*>', v):
             t = re.search(r' text="([^"]*)"', n)[1] or re.search(r' content-desc="([^"]*)"', n)[1]
             b = [int(x) for x in re.findall(r'\d+', re.search(r'bounds="([^"]*)"', n)[1])]
             if (t.strip() == texto or t.startswith(texto + ':')) and b[2] > b[0] and b[3] > b[1]:
-                sh(f'input tap {(b[0] + b[2]) // 2} {(b[1] + b[3]) // 2}')
-                return True
+                x, y = (b[0] + b[2]) // 2, (b[1] + b[3]) // 2
+                if b[3] - b[1] > 20 and y < ALTO * .8 or 'Secciones' not in v:
+                    sh(f'input tap {x} {y}')
+                    return True
+                # está debajo de la barra de secciones o fuera de la vista: se sube la página
+                sh(f'input swipe {ANCHO // 2} {ALTO * 7 // 10} {ANCHO // 2} {ALTO * 4 // 10} 600')
+                break
         time.sleep(2)
     return False
 
@@ -74,6 +80,8 @@ def avisa(hecho):
 
 
 adb('root'); time.sleep(3); adb('wait-for-device')
+ANCHO, ALTO = map(int, re.findall(r'(\d+)x(\d+)', sh('wm size'))[-1])
+print('pantalla', ANCHO, ALTO)
 print(adb('install', 'Biblia-en-contexto.apk'))
 adb('logcat', '-c')
 print(sh(f'am start -W -n {APP}/.MainActivity'))
@@ -93,7 +101,7 @@ sh('input keyevent HOME')
 sh(f'am broadcast -a {APP}.LEER -n {APP}/.Aviso'); time.sleep(3)
 ok('llega el aviso', APP in sh('cmd notification list') and 'Juan 1' in sh('dumpsys notification --noredact'))
 sh('cmd statusbar expand-notifications'); time.sleep(2)
-ok('al tocar el aviso se abre la lectura', toca('Tu lectura de hoy') and ve('Juan 1', 'principio era el Verbo'))
+ok('al tocar el aviso se abre la lectura', toca('Tu lectura de hoy') and ve('Capítulo siguiente', 'Juan 1', 'Verbo'))
 
 # en voz alta: el emulador puede no traer voz en español; entonces la app debe decirlo
 toca('Escuchar')
@@ -109,7 +117,7 @@ sh('input keyevent BACK'); time.sleep(1)
 
 # compartir como imagen
 sh(f'am start -n {APP}/.MainActivity --es ruta leer-JHN-3-16')
-ok('se abre un versículo', ve('Juan 3', 'de tal manera amó'))
+ok('se abre un versículo', ve('Juan 3', 'unigénito'))
 toca('Versículo 16')
 ok('hoja del versículo', ve('Versículos conectados', 'Compartir'))
 toca('Compartir'); time.sleep(3)
