@@ -4,134 +4,67 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Biblia en contexto</title>
-<meta name="claude:search" content="Aplicación de estudio bíblico contextual en español. Muestra quién habla, a quién y en qué tensión histórica, con el texto Reina-Valera 1909 coloreado por voces, comentarios por versículo y un estudio guiado con notas. Incluye un lector por libro y capítulo con pestañas de comentarios bíblicos y estudio bíblico con once autores. Trae escenas de dieciséis doctrinas cristianas principales y de siete pasajes. Aspecto granate con escenas ilustradas; parecida a una Biblia de estudio.">
-<link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@400;500;800&family=Alegreya+Sans:wght@400;500;700&display=swap" rel="stylesheet">
-<style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#1b0b11);--ink:light-dark(#26121a,#f8e9ec);--soft:light-dark(#6d4f59,#cfaeb7);--rose:light-dark(#fbe4e8,#31141e);--line:light-dark(#e6c6cd,#54303b);--gran:light-dark(#8a1538,#6d0f2c);--v1:light-dark(#a3123f,#ff9db3);--v2:light-dark(#00697a,#6fd6e4);--v3:light-dark(#6a4a00,#edc66b)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:64px}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Alegreya Sans",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Alegreya,Georgia,serif;font-weight:800;line-height:1.08;margin:0;text-wrap:balance}
-h2{font-size:clamp(26px,4vw,36px);margin-bottom:14px}h3{font-size:20px;margin-bottom:4px}p{margin:0 0 12px}
-.w{max-width:1120px;margin:auto;padding-inline:max(16px,4vw)}
-section{padding-block:clamp(30px,5vw,56px)}
-button,select,input,textarea{font:inherit;font-size:16px;color:inherit;border:1px solid var(--line);background:var(--bg);border-radius:8px;min-height:44px;padding:8px 12px}
-button{cursor:pointer}.pri{background:var(--gran);color:#fff;border-color:var(--gran);font-weight:700}
-:focus-visible{outline:3px solid var(--v2);outline-offset:2px}
-.scroll{overflow-x:auto;display:flex}.scroll>*{flex:none}
-.small{font-size:14px;color:var(--soft)}[hidden]{display:none!important}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style>
+<meta name="description" content="Biblia de estudio en español: Reina-Valera 1909 con diccionario Strong, preguntas y respuestas, notas y buscador.">
+<meta name="theme-color" content="#8a1538">
+<link rel="stylesheet" href="app.css">
 </head>
 <body>
-<style>
-#vis{display:flex;gap:8px;padding-bottom:14px}#vis button{flex:1;max-width:220px;background:transparent;color:#fff;border-color:#ffffff80;font-weight:700}#vis button[aria-pressed=true]{background:#fff;color:#8a1538}
-.pick{display:flex;gap:8px;padding:12px 0 20px}.pick button{background:transparent;color:#fff;border-color:#ffffff80;font-size:24px;line-height:1;min-width:48px}#lib{flex:1 1 150px;max-width:320px}
-#gru{display:flex;gap:18px;padding-bottom:6px}#gru button{background:none;border:0;border-radius:0;color:#ffd9e1;padding:6px 0;font-weight:700}#gru button[aria-pressed=true]{color:#fff;box-shadow:inset 0 -3px #fff}
-header{background:var(--gran);color:#fff}
-header .top{display:flex;gap:12px;align-items:center;justify-content:space-between;padding-block:12px}
-header .top b{font:800 21px Alegreya,serif}
-header select{background:transparent;color:#fff;border-color:#ffffff80}header select option{color:#26121a;background:#fff}
-#pas{gap:0;padding-bottom:4px}
-#pas a{color:#fff;text-decoration:none;padding:10px 14px;border-top:3px solid #ffffff55;font-size:15px;line-height:1.25}
-#pas a span{display:block;font-size:13px;color:#ffd9e1}
-#pas a[aria-current]{border-top-color:#fff;background:#ffffff24;font-weight:700}
-.hero{padding-block:18px 0;display:grid;gap:4px}
-.hero h1{font-size:clamp(32px,6vw,52px)}.hero p{color:#ffe3e9;max-width:60ch;margin:6px 0 0}
-#esc svg{display:block;width:100%;max-height:400px}
-.who{background:var(--rose);padding-block:18px}
-.who .w{display:grid;grid-template-columns:1fr 1fr;gap:10px 20px}
-.who strong{font:800 22px/1.15 Alegreya,serif;display:block}
-.who div div:last-child{text-align:right}
-#st{padding-block:12px;background:var(--rose)}#st:empty{display:none}
-</style>
-<header>
-<div class="w">
-<div class="top"><b data-t="app">Biblia en contexto</b><label><span class="small" style="color:#ffd9e1" data-t="lang">Idioma</span> <select id="lang"></select></label></div>
-<div id="vis"><button data-w="b" data-t="vBible">Biblia</button><button data-w="e" data-t="vScenes">Escenas</button></div>
-<div id="gru" hidden></div>
-<nav id="pas" class="scroll" aria-label="Pasajes"></nav>
-<div class="hero" id="heroE"><h1 id="tit"></h1><p id="ref"></p><div id="esc"></div></div>
-<div class="hero" id="heroB" hidden><h1 id="bt"></h1><div class="pick"><select id="lib" aria-label="Libro"></select><select id="cap" aria-label="Capítulo"></select><button id="ant" aria-label="Capítulo anterior">‹</button><button id="sig" aria-label="Capítulo siguiente">›</button></div></div>
-</div>
-</header>
+<nav id="vis" aria-label="Secciones"><svg class="mar" viewBox="0 0 50 50" aria-hidden="true"><path d="M0 0H50V50H0Z" fill="#8a1538"/><path d="M0 38C14 31 34 31 50 38V50H0Z" fill="#c9476a"/><path d="M25 19C20 15 14 15 9 16V34C14 33 20 33 25 37Z" fill="#fff"/><path d="M25 19C30 15 36 15 41 16V34C36 33 30 33 25 37Z" fill="#ffc7a8"/></svg>
+<button data-w="b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.500C9.500 4.700 6.500 4.300 3 4.700V18.600C6.500 18.200 9.500 18.600 12 20.400C14.500 18.600 17.500 18.200 21 18.600V4.700C17.500 4.300 14.500 4.700 12 6.500ZM12 6.500V20.400"/></svg><span data-t="vBible">Biblia</span></button>
+<button data-w="s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.800"/><path d="M15.600 15.600L21 21"/></svg><span data-t="vBus">Buscar</span></button>
+<button data-w="g"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.500 3.500H17.500V20.500L12 16.300L6.500 20.500Z"/></svg><span data-t="vGua">Guardados</span></button>
+<button data-w="d" aria-label="Diccionario Strong"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20H9.500V17.300A7.300 7.300 0 1 1 14.500 17.300V20H20"/></svg><span data-t="vStr">Strong</span></button>
+<button data-w="e"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 16.500L8.500 11L13 15.500L16 12.700L21 17.300"/><circle cx="15.800" cy="8.700" r="1.500"/></svg><span data-t="vScenes">Escenas</span></button></nav>
+<div id="todo">
+<div class="barra"><div class="w"><div id="bB" hidden><button id="ant" aria-label="Capítulo anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.500 5L8 12L14.500 19"/></svg></button><button id="lug" aria-haspopup="dialog"><span id="lugT">Juan 4</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.500L12 15.500L18 9.500"/></svg></button><button id="sig" aria-label="Capítulo siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.500 5L16 12L9.500 19"/></svg></button></div><b id="bX" data-t="app">Biblia en contexto</b><button id="aa" aria-label="Ajustes de lectura" aria-haspopup="dialog">Aa</button></div></div>
 <div id="st" role="status"></div>
+<header class="car" id="heroB" hidden><svg class="col" viewBox="0 0 1200 180" preserveAspectRatio="none" aria-hidden="true"><path d="M0 74C180 14 330 40 520 52S880 6 1200 62V180H0Z" fill="#b93458"/><path d="M0 116C300 78 720 104 1200 104V180H0Z" fill="#93203f"/><path d="M0 154C400 138 800 146 1200 150V180H0Z" fill="#7a1230"/></svg><div id="dib" aria-hidden="true"></div><div class="w"><div class="lin"><p id="bt"></p><button class="ver" data-abre-ver aria-haspopup="dialog" aria-label="Cambiar la versión de la Biblia"><span data-sigla>RV1909</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.500L12 15.500L18 9.500"/></svg></button></div><h1 id="bs"></h1></div></header>
+<header class="car" id="heroD" hidden><span class="let" aria-hidden="true"><span lang="he">א</span><i>ω</i></span><div class="w"><h1 data-t="dicH">Diccionario Strong</h1><p data-t="dicP">Las palabras hebreas y griegas de la Biblia. Busca en español, por número o como suena.</p><form id="fb"><input id="q2" type="search" aria-label="Buscar palabra o número" placeholder="gracia, G5485, shalom" autocomplete="off"><button data-t="dicB">Buscar</button></form></div></header>
+<header class="car" id="heroS" hidden><div class="w"><h1 data-t="busH">Buscar en la Biblia</h1><p data-t="busP">Escribe una palabra o una frase. También puedes escribir una cita, como Juan 3:16.</p><form id="fs"><input id="q3" type="search" aria-label="Buscar en toda la Biblia" placeholder="no temas" autocomplete="off" enterkeyhint="search"><button data-t="dicB">Buscar</button></form></div></header>
+<header class="car" id="heroG" hidden><div class="w"><h1 data-t="guaH">Guardados</h1><p data-t="guaP">Tus versículos subrayados y tus notas.</p></div></header>
+<div id="cabE"><div class="w"><div id="gru"></div><nav id="pas" class="scroll" aria-label="Pasajes"></nav></div></div>
+<header class="car" id="heroE"><svg class="col" viewBox="0 0 1200 180" preserveAspectRatio="none" aria-hidden="true"><path d="M0 74C180 14 330 40 520 52S880 6 1200 62V180H0Z" fill="#b93458"/><path d="M0 116C300 78 720 104 1200 104V180H0Z" fill="#93203f"/><path d="M0 154C400 138 800 146 1200 150V180H0Z" fill="#7a1230"/></svg><div class="w"><h1 id="tit"></h1><p id="ref"></p><div id="esc"></div></div></header>
 <div id="vE">
-<div class="who"><div class="w"><div><span class="small" data-t="who">Quién habla</span><strong id="habla" style="color:var(--v1)"></strong><span id="hablaD"></span></div><div style="text-align:right"><span class="small" data-t="whom">A quién</span><strong id="oye" style="color:var(--v2)"></strong><span id="oyeD"></span></div></div></div>
+<div class="who"><div class="w"><div><span class="small" data-t="who">Quién habla</span><strong id="habla"></strong><span id="hablaD"></span></div><div><span class="small" data-t="whom">A quién</span><strong id="oye"></strong><span id="oyeD"></span></div></div></div>
 
-<style>
-.links{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:2}
-.links a{color:var(--ink);padding:14px 14px 12px 0;text-decoration:none;font-weight:700;margin-right:8px}
-.ten{display:grid;gap:22px}
-.ten .big{font:500 clamp(21px,3vw,28px)/1.32 Alegreya,serif;max-width:34em}
-.duo{display:grid;gap:22px}
-.dt{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:0}.dt dt{color:var(--soft)}.dt dd{margin:0;font-weight:500}
-@media(min-width:760px){.duo{grid-template-columns:1fr 1fr;gap:40px}}
-</style>
-<nav class="links"><div class="w scroll"><a href="#" data-go="s1" data-t="tension">Tensión</a><a href="#" data-go="s2" data-t="text">Texto</a><a href="#" data-go="s3" data-t="comm">Comentarios</a><a href="#" data-go="s4" data-t="guide">Estudio guiado</a><a href="#" data-go="s5" data-t="other">Otro pasaje</a></div></nav>
+<nav class="links"><div class="w scroll"><a href="#" data-go="s1" data-t="tension">Tensión</a><a href="#" data-go="s2" data-t="text">Texto</a><a href="#" data-go="s3" data-t="comm">Comentarios</a><a href="#" data-go="s4" data-t="guide">Estudio guiado</a></div></nav>
 <section id="s0" class="mal"><div class="w"><h2 data-t="ensH">Qué enseña esta doctrina</h2><p id="ens" style="max-width:62ch;font-size:19px"></p></div></section>
 <section id="s1"><div class="w ten"><div><h2 data-t="tensionH">La tensión histórica</h2><p class="big" id="ten"></p></div>
 <div class="duo"><div><h3 data-t="before">Qué acababa de pasar</h3><p id="antes"></p></div><div><h3 data-t="stake">Qué estaba en juego</h3><p id="juego"></p></div></div>
 <dl class="dt"><dt data-t="when">Cuándo</dt><dd id="cu"></dd><dt data-t="where">Dónde</dt><dd id="do"></dd><dt data-t="genre">Género</dt><dd id="ge"></dd></dl></div></section>
 
-<style>
-#s2{background:var(--rose)}
-#voz{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
-#voz button{display:flex;gap:8px;align-items:center;text-align:start}#voz button[aria-pressed=true]{outline:3px solid currentColor}
-.k0{color:var(--ink)}.k1{color:var(--v1)}.k2{color:var(--v2)}.k3{color:var(--v3)}
-#bar{display:flex;height:14px;border-radius:7px;overflow:hidden;margin-bottom:12px}#bar i{background:currentColor}
-#txt{font:clamp(20px,2.5vw,23px)/1.6 Alegreya,serif;max-width:36em}
-#txt p{margin:0 0 10px}#txt .k1,#txt .k2,#txt .k3{font-weight:500}
-#txt button{all:unset;cursor:pointer;font:700 15px "Alegreya Sans";color:var(--soft);padding:8px 8px 8px 0;text-decoration:underline}
-#txt button:focus-visible{outline:3px solid var(--v2)}#txt button:disabled{text-decoration:none;cursor:default}
-#txt.f span{opacity:.32}#txt.f span.on{opacity:1}
-#com{display:grid;gap:0}#com article{display:grid;grid-template-columns:64px 1fr;gap:14px;padding:16px 0;border-top:1px solid var(--line)}
-#com b{font:800 24px/1.2 Alegreya,serif;color:var(--v1)}#com p{margin:0;max-width:66ch}#com article.hit{background:var(--rose)}
-.mal{background:var(--gran);color:#fff}.mal p{font-size:18px;margin:0}
-</style>
 <section id="s2"><div class="w"><h2 data-t="textH">El texto, voz por voz</h2><p class="small" data-t="voiceTip">Toca una voz para seguirla. Toca un número subrayado para ir a su comentario.</p><div id="bar" aria-hidden="true"></div><div id="voz"></div><div id="txt"></div><p class="small" id="src"></p></div></section>
 <section id="s3"><div class="w"><h2 data-t="comm">Comentarios</h2><div id="com"></div></div></section>
 <section class="mal"><div class="w duo"><div><h2 data-t="misread">Lo que suele malentenderse</h2><p id="mal"></p></div><div><h2 data-t="differ">Donde difieren los intérpretes</h2><p id="dif"></p></div></div></section>
 
-<style>
-#otros{display:flex;flex-wrap:wrap;gap:10px}#otros a{color:var(--v2);font-weight:700;border:1px solid var(--line);border-radius:8px;padding:11px 14px;text-decoration:none}
-#pasos{display:grid;gap:26px;counter-reset:n}
-#pasos textarea{width:100%;min-height:92px;resize:vertical;display:block;margin-top:8px}
-#pasos details{margin-top:8px}summary{cursor:pointer;color:var(--v2);font-weight:700;padding:10px 0}
-#prog{height:10px;background:var(--rose);border-radius:5px;overflow:hidden;margin:0 0 6px;max-width:520px}#prog i{display:block;height:100%;background:var(--v2)}
-.f1{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}.f1 input{flex:1 1 230px}
-#s5{background:var(--rose)}#s5 .duo>div>p:first-of-type{min-height:3em}
-#ans{white-space:pre-wrap;max-width:66ch}
-#sug{display:flex;flex-wrap:wrap;gap:8px}
-footer{padding-block:26px;background:var(--gran);color:#ffe3e9;font-size:15px}footer a{color:#fff}
-</style>
 <section id="s6"><div class="w"><h2 data-t="moreH">Más pasajes sobre esta doctrina</h2><div id="otros"></div></div></section>
 <section id="s4"><div class="w"><h2 data-t="guide">Estudio guiado</h2><div id="prog"><i></i></div><p class="small" id="progT"></p><div id="pasos"></div><div class="f1"><button id="copy" data-t="copy">Copiar mis notas</button></div></div></section>
-<section id="s5"><div class="w"><div class="duo">
-<div><h2 data-t="otherH">Estudia otro pasaje</h2><p data-t="otherP">Escribe una cita breve, de hasta 12 versículos. Claude prepara la escena, las voces, los comentarios y el estudio.</p><form id="fp" class="f1"><input id="q" aria-label="Pasaje" placeholder="Rut 1:15-18" autocomplete="off"><button class="pri" data-t="make">Preparar estudio</button></form><div id="sug"></div></div>
-<div><h2 data-t="askH">Pregunta sobre este pasaje</h2><p data-t="askP">La respuesta distingue lo que dice el texto, lo que aporta la historia y lo que es interpretación.</p><form id="fa" class="f1"><input id="qa" aria-label="Pregunta" autocomplete="off"><button class="pri" data-t="ask">Preguntar</button></form><div id="ans" role="status"></div></div>
-</div><p class="small" id="noia" hidden data-t="noai">Las funciones con IA solo están disponibles al abrir la aplicación en Claude con tu sesión iniciada.</p></div></section>
 </div>
-<style>
-.tabs{display:flex;position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line)}
-.tabs button{flex:1;border:0;border-bottom:4px solid transparent;border-radius:0;background:none;font-weight:700;padding:12px 4px;line-height:1.2}
-.tabs button[aria-selected=true]{border-color:var(--v1);color:var(--v1)}
-#lec{font:clamp(20px,2.5vw,23px)/1.62 Alegreya,serif;max-width:36em}#lec p{margin:0 0 8px}#lec sup{font:700 14px "Alegreya Sans",sans-serif;color:var(--v1);margin-inline-end:6px}
-.load{background:var(--rose);padding:20px;border-radius:10px;margin-bottom:24px;max-width:680px}.load ol{margin:0 0 14px;padding-inline-start:22px}.load a,.au a{color:var(--v2);font-weight:700}
-.cc article{display:grid;grid-template-columns:64px 1fr;gap:14px;padding:16px 0;border-top:1px solid var(--line);max-width:760px}.cc b{font:800 24px/1.2 Alegreya,serif;color:var(--v1)}.cc p{margin:0}
-.au{display:grid;gap:0 40px;margin-bottom:34px}.au article{border-top:1px solid var(--line);padding:18px 0}.au h3 span{font:400 15px "Alegreya Sans",sans-serif;color:var(--soft)}.au p{margin:4px 0 10px;white-space:pre-wrap}
-@media(min-width:820px){.au{grid-template-columns:1fr 1fr}}
-#gq{display:grid;gap:22px;max-width:760px}#gq label{font-weight:700;font-size:18px;display:block}#gq textarea{width:100%;min-height:88px;display:block;margin-top:8px;resize:vertical}#guia hr{border:0;border-top:1px solid var(--line);margin:34px 0}
-</style>
 <div id="vB" hidden>
-<div class="tabs" role="tablist"><button role="tab" data-p="p1" data-t="tText">Texto</button><button role="tab" data-p="p2" data-t="tCom">Comentarios bíblicos</button><button role="tab" data-p="p3" data-t="tStu">Estudio bíblico</button></div>
-<section id="p1"><div class="w"><div class="load" id="load"><h3 data-t="ldH">Carga la Biblia completa una sola vez</h3><p data-t="ldP">El texto oficial de la Reina-Valera 1909 es gratuito y de dominio público. Se guarda en este dispositivo.</p><ol><li><a href="https://ebible.org/Scriptures/spaRV1909_usfx.zip" data-t="ldA">Descarga la Biblia desde ebible.org</a> <span data-t="ldB">(archivo .zip, no hace falta abrirlo).</span></li><li data-t="ldC">Vuelve aquí y elige ese archivo.</li></ol><label class="small" for="arch" data-t="ldF">Archivo de la Biblia (.zip, .txt o .xml)</label><input type="file" id="arch" accept=".zip,.txt,.xml" style="display:block;width:100%"><p id="ldS" role="status" style="margin:10px 0 0"></p></div><div id="lec"></div><p id="falta"></p></div></section>
-<section id="p2" hidden><div class="w"><h2 data-t="tCom">Comentarios bíblicos</h2><p class="small" data-t="cNote">Explicación por versículos redactada por Claude. No es obra de un comentarista publicado.</p><h3 id="ct2" style="font-size:24px;margin:18px 0 10px"></h3><button class="pri" id="bc" data-t="cBtn">Preparar comentarios de este capítulo</button><div class="cc" id="cc"></div></div></section>
-<section id="p3" hidden><div class="w"><div id="guia" hidden><h2 data-t="gH">Estudio guiado del capítulo</h2><div id="gq"></div><hr></div><h2 data-t="sH">Qué dijeron sobre este capítulo</h2><p data-t="sNote">Resúmenes con palabras propias y enlace a la fuente, no textos completos. Si no aparece una fuente fiable, se dice. Abre el enlace antes de citar a un autor.</p><div class="f1"><button class="pri" id="btodos" data-t="sAll">Buscar en los 11 autores</button><button id="bpara" data-t="sStop" hidden>Detener</button></div><p class="small" id="ps" role="status"></p><div id="autores"></div></div></section>
+<div class="tabs"><div role="tablist"><button role="tab" data-p="p1" data-t="tText">Texto</button><button role="tab" data-p="p2" data-t="tCo2">Preguntas</button><button role="tab" data-p="p3" data-t="tStu">Estudio</button></div></div>
+<section id="p1"><div class="w"><p id="tip" data-t="tapTip">Toca una palabra para ver la original en hebreo o griego. Toca el número de un versículo para subrayarlo, escribir una nota o compararlo.</p><div id="lec"></div><p id="falta"></p><nav id="fin" aria-label="Otros capítulos"></nav></div></section>
+<section id="p2" hidden><div class="w"><h2 id="cH" data-t="tCom">Preguntas sobre este capítulo</h2><p class="small" id="cN" data-t="cNote">Toca una pregunta y se descarga su respuesta. Se escribieron con ayuda de IA y se cotejaron con la Reina-Valera 1909; no son de un comentarista publicado.</p><div class="cc" id="cc"></div>
+<div id="fqC" hidden><form id="fq"><label for="fqT">¿Tienes otra pregunta?</label><textarea id="fqT" maxlength="300" rows="2" placeholder="Escríbela aquí"></textarea><button class="pri" id="fqB">Preguntar</button><p class="small" id="fqN">Busca entre las respuestas y los comentarios de la app. No necesitas ninguna cuenta.</p></form><div id="mias"></div><div id="fqA"></div></div></div></section>
+<section id="p3" hidden><div class="w"><div id="guia" hidden><h2 data-t="gH">Estudio guiado del capítulo</h2><div id="gq"></div><hr></div><h2 data-t="sH">Qué dijeron sobre este capítulo</h2><p data-t="sNote">Resúmenes con palabras propias y enlace a la fuente, no textos completos. Abre el enlace antes de citar a un autor.</p><div id="autores"></div></div></section>
 </div>
-<footer><div class="w"><span data-t="foot">Comentarios redactados por Claude como guía de estudio; compáralos con comentarios publicados y con tu comunidad. Texto bíblico: Reina-Valera 1909, dominio público.</span> <a href="https://ebible.org/spaRV1909/">ebible.org</a></div></footer>
+<div id="vS" hidden><section><div class="w"><div id="bus"></div></div></section></div>
+<div id="vG" hidden><section><div class="w"><div id="gua"></div></div></section></div>
+<div id="vD" hidden><section><div class="w"><div id="dic"></div><p class="small fue" data-t="dicF">Diccionario de James Strong (1890 y 1894), dominio público, en la edición digital de Open Scriptures (CC BY-SA). Los significados en español se redactaron con ayuda de IA a partir de Strong y del uso en la Reina-Valera 1909. Los enlaces entre cada palabra y su original vienen de BibleAquifer (CC0); se hicieron con ayuda de IA y puede haber errores sueltos.</p></div></section></div>
+<aside id="fic" hidden aria-label="Ficha de la palabra"><button id="ficX" aria-label="Cerrar la ficha">×</button><div id="ficC" aria-live="polite"></div></aside>
+<dialog id="eli" aria-label="Elegir pasaje"><div class="in"><div class="arr"><div class="cz"><h2 data-t="goH">Ir a un pasaje</h2><button data-x aria-label="Cerrar">×</button></div><form id="fi"><input id="ira" type="search" aria-label="Escribe una cita o un libro" placeholder="Juan 3:16" autocomplete="off"></form></div><div id="libs"></div></div></dialog>
+<dialog id="aju" aria-label="Ajustes de lectura"><div class="in"><div class="cz"><h2 data-t="ajH">Lectura</h2><button data-x aria-label="Cerrar">×</button></div><div class="f"><span data-t="verT">Versión de la Biblia</span><button class="ver2" data-abre-ver aria-haspopup="dialog"><span data-sigla>RV1909</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.500L12 15.500L18 9.500"/></svg></button></div><div class="f"><span data-t="tamT">Tamaño del texto</span><div id="tam"></div></div><label class="f" for="nums"><span data-t="numT">Números Strong en el texto</span><input type="checkbox" id="nums" role="switch"></label></div></dialog>
+<dialog id="vers" aria-label="Versiones de la Biblia"><div class="in"><div class="arr"><div class="cz"><h2 data-t="versH">Versiones</h2><button data-x aria-label="Cerrar">×</button></div></div><p data-t="versP">Descarga solo las que quieras. Se guardan en este dispositivo y puedes borrarlas cuando quieras.</p><div id="versL"></div><p class="small" data-t="versN">La Reina-Valera 1960, la NVI y la NTV tienen derechos reservados: para incluirlas hace falta permiso de sus dueños.</p><p id="versA" class="oculto" role="status"></p></div></dialog>
+<dialog id="comp" aria-labelledby="compT"><div class="in"><div class="arr"><div class="cz"><h2 id="compT"></h2><button id="compA" aria-label="Versículo anterior">‹</button><button id="compS" aria-label="Versículo siguiente">›</button><button data-x aria-label="Cerrar">×</button></div></div><div id="marC"></div><h3 class="otv" data-t="otv">En cada versión</h3><div id="compL"></div></div></dialog>
+<dialog id="citD" aria-labelledby="citT"><div class="in"><div class="arr"><div class="cz"><h2 id="citT"></h2><button data-x aria-label="Cerrar">×</button></div></div><div id="citC"></div></div></dialog>
+<footer><div class="w"><span data-t="foot">Comentarios y respuestas escritos con ayuda de IA como guía de estudio; compáralos con comentarios publicados y con tu comunidad. Texto bíblico: Reina-Valera 1909, dominio público.</span> <a href="https://ebible.org/spaRV1909/">ebible.org</a></div></footer>
+</div>
 
+<script src="strong.js"></script>
+<script src="versiones.js"></script>
+<script src="marcas.js"></script>
+<script src="buscar.js"></script>
+<script src="responde.js"></script>
+<script src="preguntas.js"></script>
 <script>
 {
 const $=i=>document.getElementById(i),E=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -427,11 +360,10 @@ q:[['Observa','¿Qué ocurre y en qué orden?','Versículos 16 y 17.'],['Sitúat
 otros:[['Mateo 24:36-44','MAT',24],['Juan 14:1-3','JHN',14],['1 Corintios 15:50-58','1CO',15],['Apocalipsis 21:1-5','REV',21]]}
 ];
 const PAS=BASE[2];BASE.unshift(...DOC);
-const LANGS={es:'Español',en:'English',pt:'Português',fr:'Français',it:'Italiano',de:'Deutsch',ht:'Kreyòl ayisyen',qu:'Runasimi (quechua)',gn:'Avañe’ẽ (guaraní)',ko:'한국어',zh:'中文',ar:'العربية'};
-const UI={narr:'Narrador',done:'respuestas escritas de',hint:'Pista',ph:'Escribe tu respuesta',copied:'Notas copiadas',srcRV:'Reina-Valera 1909, con su ortografía original.',srcAI:'Texto escrito por IA: cotéjalo con tu Biblia antes de citarlo.',making:'Preparando el estudio. Puede tardar alrededor de un minuto…',trans:'Traduciendo…',thinking:'Pensando…',err:'No se pudo completar. Inténtalo de nuevo en un momento.',bad:'No reconocí esa cita. Prueba con algo como «Rut 1:15-18».',retry:'Reintentar',gD:'Doctrinas',gP:'Pasajes',gM:'Mis estudios',srcs:'Fuentes',find:'Buscar',again:'Buscar otra vez',none:'No encontré una fuente fiable con un comentario suyo sobre este capítulo.',nosearch:'La búsqueda con fuentes solo funciona al abrir la aplicación en Claude con tu sesión iniciada.',looking:'Buscando fuentes…',fathers:'Padres de la Iglesia',modern:'Autores contemporáneos',loaded:'versículos guardados en este dispositivo.',badfile:'No reconocí ese archivo. Debe ser el USFX o el VPL de ebible.org.',reading:'Leyendo el archivo…',part:'Por ahora solo está incluido un fragmento de este capítulo.',nochap:'Este capítulo aparecerá aquí cuando cargues la Biblia.',online:'Leer el capítulo en ebible.org',scene:'Ver la escena de este pasaje',ready:'Verificado al crear la aplicación',psalm:'Capítulo'};
+
+const UI={narr:'Narrador',done:'respuestas escritas de',hint:'Pista',ph:'Escribe tu respuesta',copied:'Notas copiadas',srcRV:'Reina-Valera 1909, con su ortografía original.',srcAI:'Texto escrito por IA: cotéjalo con tu Biblia antes de citarlo.',err:'No se pudo completar. Inténtalo de nuevo en un momento.',retry:'Reintentar',gD:'Doctrinas',gP:'Pasajes',gM:'Mis estudios',srcs:'Fuentes',fathers:'Padres de la Iglesia',modern:'Autores contemporáneos',reading:'Abriendo el capítulo…',nochap:'No se pudo abrir el capítulo. Revisa tu conexión.',online:'Leer el capítulo en ebible.org',scene:'Ver la escena de este pasaje'};
 document.querySelectorAll('[data-t]').forEach(e=>UI[e.dataset.t]=e.textContent);
-let lang=ls.get('lang')||'es',U=UI,mine=(ls.get('mine')||[]).map(norm).filter(Boolean),cur,shown,sample=null,db=null,uid=null,busy=0,run=0;
-if(!LANGS[lang])lang='es';
+const lang='es',U=UI;let mine=(ls.get('mine')||[]).map(norm).filter(Boolean),cur,shown,db=null,uid=null;
 
 function norm(s){ // valida lo que llega de la IA
  try{const S=x=>String(x??''),P=x=>[S(x?.[0]),S(x?.[1])],n=Math.min(3,s.voces.length);
@@ -495,29 +427,15 @@ function prog(){const t=[...$('pasos').querySelectorAll('textarea')],k=t.filter(
 function status(m,retry){$('st').textContent='';if(!m)return;const d=document.createElement('div');d.className='w';d.textContent=m+' ';if(retry){const b=document.createElement('button');b.textContent=U.retry;b.onclick=retry;d.append(b)}$('st').append(d)}
 function labels(){document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';document.querySelectorAll('[data-t]').forEach(e=>e.textContent=U[e.dataset.t]||UI[e.dataset.t])}
 
-async function translate(o,extra=''){return sample.json(`Traduce al ${LANGS[lang]} todos los valores de texto de este JSON. Devuelve solo JSON con exactamente la misma estructura, claves, números y orden. No traduzcas las claves ni los valores de "id" y "motivo", ni los códigos de libro en "otros". Tono claro y natural. ${extra}\n${JSON.stringify(o)}`)}
-async function show(){const r=++run,s=cur;let v=s;
- if(lang==='es')U=UI;else U={...UI,...(ls.get('ui2:'+lang)||{})};
- if((s.lang||'es')!==lang){const k=`tr2:${lang}:${s.id}`,c=norm(ls.get(k));if(c)v=c;else if(sample){labels();draw(s);status(U.trans);
-  try{const need=lang!=='es'&&!ls.get('ui2:'+lang);const[o,u]=await Promise.all([translate(s,'El campo "t" es texto bíblico: tradúcelo con fidelidad, sin parafrasear ni añadir.'),need?translate(UI):null]);
-   if(u&&typeof u==='object'){const z={};for(const q in UI)z[q]=typeof u[q]==='string'?u[q]:UI[q];ls.set('ui2:'+lang,z)}
-   const w=norm({...o,id:s.id,motivo:s.motivo,serp:s.serp,otros:(s.otros||[]).map((x,i)=>[o.otros?.[i]?.[0]||x[0],x[1],x[2]]),lang,ai:true});if(!w)throw 0;ls.set(k,w);if(r!==run)return;return show()}
-  catch(e){if(r===run)status(U.err,show);return}}}
- if(v!==s){const d=/^(dios|cristo resucitado|jehov|señor)/i;if(!s.ai)v={...v,luzA:d.test(s.habla[0]),luzB:d.test(s.oye[0])}}
- labels();draw(v);status('');if(pos)pinta()}
-function route(){const h=location.hash.slice(1);const L=h.match(/^leer-([1-3A-Z]{3})-(\d+)$/);if(L){abrir(L[1],+L[2]);return}vista('e');const s=all().find(x=>x.id===h)||(cur&&all().includes(cur)?cur:null)||all().find(x=>x.id===ls.get('last'))||BASE[0];
- if(s===cur&&shown){nav();return}cur=s;gru=null;ls.set('last',s.id);$('ans').textContent='';show();pull()}
-addEventListener('hashchange',()=>{route();scrollTo(0,0)});
+function show(){labels();draw(cur);status('');if(pos)pinta()}
+function route(){const h=location.hash.slice(1);const L=h.match(/^leer-([1-3A-Z]{3})-(\d+)(?:-(\d+))?$/);if(L){abrir(L[1],+L[2],+L[3]);return}const D=h.match(/^(?:diccionario|strong-([GH]\d+))$/);if(D){vista('d');labels();Strong.ver(D[1]);return}if(h==='buscar'){vista('s');labels();Buscar.ver();return}if(h==='guardados'){vista('g');labels();Marcas.ver();return}vista('e');const s=all().find(x=>x.id===h)||(cur&&all().includes(cur)?cur:null)||all().find(x=>x.id===ls.get('last'))||BASE[0];
+ if(s===cur&&shown){nav();return}cur=s;gru=null;ls.set('last',s.id);show();pull()}
+addEventListener('hashchange',()=>{scrollTo(0,0);route();document.body.classList.remove('baja')});
 
-$('lang').innerHTML=Object.entries(LANGS).map(([k,v])=>`<option value="${k}"${k===lang?' selected':''}>${v}</option>`).join('');
-$('lang').onchange=e=>{lang=e.target.value;ls.set('lang',lang);show()};
 document.querySelector('.links').onclick=e=>{const g=e.target.dataset.go;if(g){e.preventDefault();$(g).scrollIntoView({behavior:'smooth'})}};
 $('voz').onclick=e=>{const b=e.target.closest('button');if(!b)return;const on=b.getAttribute('aria-pressed')!=='true';
  $('voz').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',on&&x===b));$('txt').className=on?'f':'';$('txt').querySelectorAll('span').forEach(x=>x.classList.toggle('on',on&&x.classList.contains('k'+b.dataset.v)))};
 $('txt').onclick=e=>{const i=e.target.dataset.c;if(i===undefined)return;document.querySelectorAll('#com .hit').forEach(x=>x.classList.remove('hit'));const c=$('c'+i);c?.classList.add('hit');c?.scrollIntoView({behavior:'smooth',block:'center'})};
-$('sug').innerHTML=['Rut 1:15-18','Salmo 13:1-6','Isaías 40:1-5','Mateo 5:1-10','Romanos 8:31-39'].map(x=>`<button type="button">${x}</button>`).join('');
-$('sug').onclick=e=>{if(e.target.tagName==='BUTTON'&&!busy){$('q').value=e.target.textContent;$('fp').requestSubmit()}};
-
 let tm;
 $('pasos').oninput=e=>{if(e.target.tagName!=='TEXTAREA')return;const id=cur.id,o={a:[...$('pasos').querySelectorAll('textarea')].map(x=>x.value),at:Date.now()};ls.set('n:'+id,o);prog();clearTimeout(tm);tm=setTimeout(()=>push('n-'+id,o),900)};
 const ref=k=>db.doc(`data/users/${uid}/${k}`);
@@ -527,26 +445,6 @@ async function pull(){if(!db||!uid)return;const id=cur.id;try{const p=await ref(
  else if(l&&(!d||l.at>d.at))push('n-'+id,l)}catch{}}
 $('copy').onclick=async()=>{const t=[...$('pasos').querySelectorAll('textarea')].map((x,i)=>shown.q[i][1]+'\n'+(x.value.trim()||'—')).join('\n\n');try{await navigator.clipboard.writeText(shown.cita+'\n\n'+t);$('copy').textContent=U.copied}catch{$('copy').textContent=U.err}setTimeout(()=>$('copy').textContent=U.copy,2500)};
 
-$('fp').onsubmit=async e=>{e.preventDefault();const q=$('q').value.trim();if(!q||busy||!sample)return;busy=1;status(U.making);scrollTo({top:0,behavior:'smooth'});
- try{const x={...PAS,t:PAS.t.slice(1,3),com:PAS.com.slice(0,2)};
- const o=await sample.json(`Prepara un estudio bíblico contextual de "${q}" en ${LANGS[lang]}. Si no es una cita bíblica reconocible, devuelve {"error":true}. Si supera 12 versículos, usa los 12 primeros y ajusta "cita".
-Devuelve solo JSON con la misma estructura de este ejemplo: ${JSON.stringify(x)}
-Reglas:
-- "t": cada versículo es [número,[voz,texto],...]. Voz 0 = narrador; 1 a 3 = posición en "voces" (máximo 3). Separa narración y discurso. En español usa Reina-Valera 1909; en otro idioma, una versión de dominio público si la recuerdas con exactitud, o una traducción fiel propia. Nunca copies una versión con derechos.
-- "habla" y "oye": [nombre breve, detalle breve]. "titulo": máximo 9 palabras.
-- "motivo": uno de zarza, torre, carta, pozo, mesa, cadena, puerta, libro, monte, mundo, arbol, luz, cruz, sepulcro, don, camino, balanza, viento, rebano, paloma, fruto, nubes.
-- "com": de 4 a 7 comentarios [versículo, texto]. "q": 5 pasos [nombre, pregunta, pista]: observar, situarse, interpretar, conectar, responder.
-- Distingue dato histórico de interpretación, marca las fechas dudosas y expón con justicia las lecturas de distintas tradiciones cristianas en "dif". No inventes citas de comentaristas ni fuentes. Respeta al judaísmo.
-- Traduce también los valores breves al idioma pedido.`);
- if(o?.error){status(U.bad);return}
- const id='e-'+String(o.cita).normalize('NFD').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')+'-'+lang,s=norm({...o,id,lang,ai:true});if(!s)throw 0;
- mine=[...mine.filter(m=>m.id!==id),s];ls.set('mine',mine);push('s-'+id,{json:JSON.stringify(s)});$('q').value='';shown=null;if(location.hash==='#'+id)route();else location.hash=id}
- catch(err){status(U.err,()=>$('fp').requestSubmit())}finally{busy=0}};
-$('fa').onsubmit=async e=>{e.preventDefault();const q=$('qa').value.trim();if(!q||!sample)return;const id=cur.id;$('ans').textContent=U.thinking;
- try{const r=await sample(`Responde en ${LANGS[lang]}, en menos de 180 palabras y sin formato Markdown. Distingue lo que dice el texto, lo que aporta la historia y lo que es interpretación. Si las tradiciones cristianas difieren, preséntalas con justicia. Si no lo sabes, dilo; no inventes citas ni fuentes.\nPasaje: ${JSON.stringify(shown)}\nPregunta: ${q}`,{onText:({text})=>{if(cur.id===id)$('ans').textContent=text}});if(cur.id===id)$('ans').textContent=r.text}
- catch(err){if(cur.id===id)$('ans').textContent=U.err}};
-
-const ai=on=>{document.querySelectorAll('#bc,#fp button,#fa button,#sug button').forEach(b=>b.disabled=!on);$('noia').hidden=on};
 // ---------- lector ----------
 const LB='GEN Génesis 50|EXO Éxodo 40|LEV Levítico 27|NUM Números 36|DEU Deuteronomio 34|JOS Josué 24|JDG Jueces 21|RUT Rut 4|1SA 1 Samuel 31|2SA 2 Samuel 24|1KI 1 Reyes 22|2KI 2 Reyes 25|1CH 1 Crónicas 29|2CH 2 Crónicas 36|EZR Esdras 10|NEH Nehemías 13|EST Ester 10|JOB Job 42|PSA Salmos 150|PRO Proverbios 31|ECC Eclesiastés 12|SNG Cantares 8|ISA Isaías 66|JER Jeremías 52|LAM Lamentaciones 5|EZK Ezequiel 48|DAN Daniel 12|HOS Oseas 14|JOL Joel 3|AMO Amós 9|OBA Abdías 1|JON Jonás 4|MIC Miqueas 7|NAM Nahúm 3|HAB Habacuc 3|ZEP Sofonías 3|HAG Hageo 2|ZEC Zacarías 14|MAL Malaquías 4|MAT Mateo 28|MRK Marcos 16|LUK Lucas 24|JHN Juan 21|ACT Hechos 28|ROM Romanos 16|1CO 1 Corintios 16|2CO 2 Corintios 13|GAL Gálatas 6|EPH Efesios 6|PHP Filipenses 4|COL Colosenses 4|1TH 1 Tesalonicenses 5|2TH 2 Tesalonicenses 3|1TI 1 Timoteo 6|2TI 2 Timoteo 4|TIT Tito 3|PHM Filemón 1|HEB Hebreos 13|JAS Santiago 5|1PE 1 Pedro 5|2PE 2 Pedro 3|1JN 1 Juan 5|2JN 2 Juan 1|3JN 3 Juan 1|JUD Judas 1|REV Apocalipsis 22'.split('|').map(x=>[x.slice(0,3),x.slice(4,x.lastIndexOf(' ')),+x.slice(x.lastIndexOf(' ')+1)]);
 const ESC={'EXO-3':'exodo-3','HAB-1':'habacuc-1','JER-29':'jeremias-29','JHN-4':'juan-4','LUK-15':'lucas-15','PHP-4':'filipenses-4','REV-3':'apocalipsis-3','2TI-3':'doc-escritura','MAT-28':'doc-trinidad','GEN-1':'doc-creacion','GEN-3':'doc-pecado','JHN-1':'doc-cristo','ISA-53':'doc-cruz','1CO-15':'doc-resurreccion','EPH-2':'doc-gracia','HEB-11':'doc-fe','ROM-3':'doc-justificacion','JHN-3':'doc-nacimiento','JHN-10':'doc-seguridad','JHN-14':'doc-espiritu','GAL-5':'doc-santificacion','ACT-2':'doc-iglesia','1TH-4':'doc-venida'};
@@ -557,80 +455,92 @@ const NA='https://www.newadvent.org/fathers/',VER={
 'JHN-4':{agu:['Ve en el cansancio de Jesús la debilidad que asumió para fortalecernos. La mujer es figura de la Iglesia que viene de los gentiles, y la sed de Jesús es sed de la fe de ella.','Tratados sobre el Evangelio de Juan 15, 6-12',NA+'1701015.htm'],cri:['Explica que la Escritura llama «agua» a la gracia del Espíritu porque limpia y refresca. Elogia a la mujer: aprende más deprisa que Nicodemo y lleva a su ciudad hasta Jesús.','Homilías sobre Juan 32',NA+'240132.htm'],car:['Entiende el agua viva como imagen de la vida eterna que comunica el Espíritu.','The Gospel According to John, p. 219; citado por IPHC Discipleship','https://iphc.org/discipleship/2014/11/26/defining-discipleship-discipleship-in-john-4/']},
 'PHP-4':{cri:['Oye en «ha reflorecido» un reproche suave y también un elogio. Contentarse es un aprendizaje difícil, y la abundancia prueba tanto como la escasez. El mérito de la fuerza es de Cristo, no de Pablo.','Homilías sobre Filipenses 15',NA+'230215.htm'],fee:['Señala que Pablo toma un ideal estoico, bastarse a sí mismo, y lo transforma: su suficiencia viene de fuera, de estar en Cristo. «Todo» se refiere a la escasez y a la abundancia.','Philippians (IVP), p. 185; citado en bible.org','https://bible.org/seriespage/13-give-and-take-phil-410-20']},
 'REV-3':{bru:['Explica el reproche con la geografía: Laodicea carecía de las aguas termales de Hierápolis y del agua fresca de Colosas; la suya llegaba tibia por tuberías desde manantiales lejanos.','Citado en un estudio de Ron Adema (PDF)','http://doctrinalstudies.com/pdf/D040117.pdf']}};
-let pos=null,biblia=null,busca=false,para=false,ocup={};
+let pos=null,versi=0,leidos=[],biblia={};
 const K=()=>pos[0]+'-'+pos[1],libro=()=>LB.find(l=>l[0]===pos[0]),cita=()=>libro()[1]+' '+pos[1];
-const idb=()=>new Promise((s,n)=>{const q=indexedDB.open('biblia-contexto',1);q.onupgradeneeded=()=>q.result.createObjectStore('b');q.onsuccess=()=>s(q.result);q.onerror=()=>n(q.error)});
-const lee=async()=>{const d=await idb();return new Promise((s,n)=>{const q=d.transaction('b').objectStore('b').get('rv');q.onsuccess=()=>s(q.result||null);q.onerror=()=>n(q.error)})};
-const pon=async v=>{const d=await idb();return new Promise((s,n)=>{const t=d.transaction('b','readwrite');t.objectStore('b').put(v,'rv');t.oncomplete=s;t.onerror=()=>n(t.error)})};
-function analiza(x){const o={},sin=s=>s.replace(/<(f|x|fr|h|id|toc|rem|s|cl|cp)\b[^>]*[^\/>]?>[\s\S]*?<\/\1>/g,'').replace(/<\/?(p|q|b|l|d|r|table|tr|tc|milestone)\b[^>]*>/g,' ').replace(/<[^>]+>/g,'').replace(/([¿¡(])\s+/g,'$1').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&apos;/g,"'").replace(/&amp;/g,'&').replace(/[¶\[\]]/g,'').replace(/\s+/g,' ').trim();
- const add=(b,c,v,t)=>{const k=t.match(/^([1-3A-Z]{3}) (\d+):(\d+) (.+)/);if(k&&LB.some(l=>l[0]===k[1]))[,b,c,v,t]=k;if(t)((o[b]??={})[c]??=[]).push([v,t])};
- if(/<usfx/i.test(x.slice(0,3000)))for(const B of x.split(/<book\b/).slice(1)){const b=(B.match(/^[^>]*\bid="(\w{3})"/)||[])[1];if(LB.some(l=>l[0]===b))B.split(/<c\b/).slice(1).forEach(C=>{const c=(C.match(/^[^>]*\bid="(\d+)"/)||[])[1];if(c)C.split(/<v\b/).slice(1).forEach(V=>{const m=V.match(/^[^>]*\bid="([\d-]+)"[^>]*>([\s\S]*)$/);if(m)add(b,c,m[1],sin(m[2].split(/<ve\b/)[0]))})})}
- else{const l=[...x.matchAll(/^\s*([1-3A-Za-z]{3})\s+(\d+):(\d+)\s+(.+?)\s*$/gm)],cs=[...new Set(l.map(m=>m[1].toUpperCase()))];const al={JOH:'JHN',MAR:'MRK',PHI:'PHP',SOL:'SNG',SON:'SNG',EZE:'EZK',JOE:'JOL',NAH:'NAM',JAM:'JAS','1JO':'1JN','2JO':'2JN','3JO':'3JN',JUG:'JDG',PSM:'PSA'};
-  const mp=c=>cs.length===66?LB[cs.indexOf(c)][0]:LB.some(b=>b[0]===c)?c:al[c];l.forEach(m=>{const b=mp(m[1].toUpperCase());if(b)add(b,m[2],m[3],sin(m[4]))})}
- return o}
-async function unzip(u){const d=new DataView(u.buffer);let e=u.length-22;while(e>=0&&d.getUint32(e,true)!==0x06054b50)e--;if(e<0)throw 0;let p=d.getUint32(e+16,true),n=d.getUint16(e+10,true),o=[];
- while(n--){const m=d.getUint16(p+10,true),z=d.getUint32(p+20,true),a=d.getUint16(p+28,true),q=d.getUint32(p+42,true),f=new TextDecoder().decode(u.subarray(p+46,p+46+a));p+=46+a+d.getUint16(p+30,true)+d.getUint16(p+32,true);
-  if(!/\.(txt|xml)$/i.test(f)||/metadata/i.test(f))continue;const s=q+30+d.getUint16(q+26,true)+d.getUint16(q+28,true),b=u.slice(s,s+z);
-  o.push(m?new Uint8Array(await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer()):b)}return o}
-const cuenta=o=>Object.values(o).reduce((a,b)=>a+Object.values(b).reduce((x,y)=>x+y.length,0),0);
-$('arch').onchange=async e=>{const f=e.target.files[0];if(!f)return;$('ldS').textContent=U.reading;await new Promise(r=>setTimeout(r,30));
- try{let u=new Uint8Array(await f.arrayBuffer()),t=[];const D=b=>new TextDecoder().decode(b);
-  if(u[0]===80&&u[1]===75){t=(await unzip(u)).map(D)}else t=[D(u)];
-  let best={},n=0;for(const x of t){const o=analiza(x),c=cuenta(o);if(c>n){best=o;n=c}}
-  if(n<20||!Object.keys(best).length)throw 0;biblia=best;$('ldS').textContent=n.toLocaleString('es')+' '+U.loaded;try{await pon(best)}catch{}pintaTexto(n>30000)}
- catch{$('ldS').textContent=U.badfile}};
-function vista(w){$('vE').hidden=$('heroE').hidden=$('pas').hidden=$('gru').hidden=w==='b';$('vB').hidden=$('heroB').hidden=w!=='b';document.querySelectorAll('#vis button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.w===w));if(w==='e')pos=null;else status('')}
-function abrir(b,c){const l=LB.find(x=>x[0]===b)||LB[0];pos=[l[0],Math.min(l[2],Math.max(1,c))];ls.set('pos',pos);para=true;vista('b');U=lang==='es'?UI:{...UI,...(ls.get('ui2:'+lang)||{})};labels();
- $('lib').value=pos[0];$('cap').innerHTML=Array.from({length:l[2]},(_,i)=>`<option value="${i+1}">${i+1}</option>`).join('');$('cap').value=pos[1];pinta()}
-const ir=(b,c)=>{location.hash=`leer-${b}-${c}`};
-function pinta(){$('bt').textContent=cita();pintaTexto();comenta();guia();autores();traeCom()}
-function pintaTexto(todo){const c=biblia?.[pos[0]]?.[pos[1]],e=BASE.find(s=>s.id===ESC[K()]);const url=`https://ebible.org/spaRV1909/${pos[0]}${String(pos[1]).padStart(pos[0]==='PSA'?3:2,'0')}.htm`;
- const v=c||(e?e.t.map(x=>[x[0],x.slice(1).map(g=>g[1]).join('')]):[]);
- $('lec').innerHTML=v.map(x=>`<p><sup>${E(x[0])}</sup>${E(x[1])}</p>`).join('');$('load').hidden=!!c&&!todo;
- $('falta').innerHTML=(c?'':E(v.length?U.part:U.nochap)+` <a href="${url}" style="color:var(--v2)">${E(U.online)}</a>. `)+(e?`<a href="#${e.id}" style="color:var(--v2)">${E(U.scene)}</a>`:'')}
+function vista(w){Strong.cierra();$('vE').hidden=$('heroE').hidden=$('cabE').hidden=w!=='e';$('vB').hidden=$('heroB').hidden=$('bB').hidden=w!=='b';$('bX').hidden=w==='b';$('vD').hidden=$('heroD').hidden=w!=='d';$('vS').hidden=$('heroS').hidden=w!=='s';$('vG').hidden=$('heroG').hidden=w!=='g';document.querySelectorAll('#vis button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.w===w));if(w!=='b')pos=null;if(w!=='e')status('')}
+function abrir(b,c,v){const l=LB.find(x=>x[0]===b)||LB[0];pos=[l[0],Math.min(l[2],Math.max(1,c))];ls.set('pos',pos);vista('b');labels();versi=v||0;
+ pinta()}
+function pinta(){$('lugT').textContent=cita();cartel();pintaTexto();comenta();guia();autores();traeCom()}
+async function pintaTexto(){const k=K(),b=pos[0],id=Versiones.actual(),rv=id==='RV',e=BASE.find(s=>s.id===ESC[k]),ver=versi;versi=0;const esc=e?`<a href="#${e.id}" style="color:var(--v2)">${E(U.scene)}</a>`:'';
+ let L=rv&&biblia[b]?.[pos[1]];
+ if(!L){$('lec').innerHTML=`<p class="small">${E(U.reading)}</p>`;$('falta').innerHTML='';
+  try{if(rv){biblia[b]=await Strong.libro(b);L=biblia[b][pos?.[1]]}else{const X=await Versiones.libro(id,b);if(!X){ls.set('ver','RV');Versiones.etiqueta();if(pos&&K()===k){versi=ver;pintaTexto()}return}L=X[pos?.[1]-1]}}
+  catch{if(pos&&K()===k){$('lec').innerHTML='';$('falta').innerHTML=`${E(U.nochap)} <button id="rel">${E(U.retry)}</button> <a href="https://ebible.org/spaRV1909/${b}${String(pos[1]).padStart(b==='PSA'?3:2,'0')}.htm" style="color:var(--v2)">${E(U.online)}</a>. ${esc}`;$('rel').onclick=()=>{versi=ver;pintaTexto()}}return}}else await null;
+ if(!pos||K()!==k||Versiones.actual()!==id)return;Strong.cierra();leidos=L.map(x=>[x[0],rv?Strong.plano(x[1]):x[1]]);
+ $('lec').innerHTML=L.map(x=>{const n=parseInt(x[0]);return `<p id="v${n}"${n===ver?' class="aqui"':''}><button class="nv" data-v="${x[0]}" aria-label="Versículo ${x[0]}: subrayar, anotar o comparar">${x[0]}</button><span class="tx">${rv?Strong.html(x[1]):E(x[1])}</span></p>`}).join('');$('lec').classList.toggle('otra',!rv);Marcas.pinta();
+ $('falta').innerHTML=esc;$('tip').hidden=rv&&!!ls.get('toco')&&!!ls.get('tocov');$('tip').innerHTML=rv?E(U.tapTip):`Lees la ${E(Versiones.nombre())}. Toca un versículo para subrayarlo, anotarlo o compararlo. Para tocar palabras y ver su original, <button data-rv>vuelve a la Reina-Valera 1909</button>.`;const p=$('lec').querySelector('.pz');if(p)p.tabIndex=0;
+ if(ver&&$('v'+ver)){if($('p1').hidden)tab('p1');requestAnimationFrame(()=>$('v'+ver)?.scrollIntoView({block:'center'}))}}
 const COM={};let carga=0;
-async function traeCom(){const b=pos[0],n=++carga;if(!(b in COM)){try{const x=await fetch('com/'+b+'.json');COM[b]=x.ok?await x.json():{}}catch{return}}if(pos&&n===carga){comenta();guia();autores()}}
+// ---------- cartel: el título del capítulo y un dibujo del capítulo o del libro ----------
+const DIB={GEN:'arbol',EXO:'zarza',LEV:'don',NUM:'camino',DEU:'monte',JOS:'puerta',JDG:'cadena',RUT:'fruto','1SA':'rebano','2SA':'torre','1KI':'torre','2KI':'viento','1CH':'libro','2CH':'torre',EZR:'libro',NEH:'puerta',EST:'mesa',JOB:'viento',PSA:'rebano',PRO:'balanza',ECC:'viento',SNG:'fruto',ISA:'luz',JER:'pozo',LAM:'cadena',EZK:'viento',DAN:'nubes',HOS:'don',JOL:'viento',AMO:'balanza',OBA:'monte',JON:'paloma',MIC:'balanza',NAM:'viento',HAB:'torre',ZEP:'luz',HAG:'torre',ZEC:'luz',MAL:'luz',MAT:'monte',MRK:'camino',LUK:'mesa',JHN:'luz',ACT:'viento',ROM:'balanza','1CO':'mesa','2CO':'don',GAL:'fruto',EPH:'puerta',PHP:'cadena',COL:'cruz','1TH':'nubes','2TH':'nubes','1TI':'libro','2TI':'libro',TIT:'libro',PHM:'cadena',HEB:'camino',JAS:'fruto','1PE':'rebano','2PE':'luz','1JN':'luz','2JN':'carta','3JN':'carta',JUD:'carta',REV:'puerta'};
+const DIC={'GEN-6':'paloma','GEN-7':'nubes','GEN-8':'paloma','GEN-9':'nubes','GEN-11':'torre','GEN-15':'nubes','GEN-24':'pozo','GEN-37':'cadena','GEN-39':'cadena','EXO-12':'puerta','EXO-16':'mesa','EXO-19':'monte','EXO-20':'monte','EXO-34':'monte','DEU-6':'libro','1KI-18':'monte','1KI-19':'viento','2KI-22':'libro','PSA-1':'arbol','PSA-19':'mundo','PSA-24':'puerta','PSA-42':'pozo','PSA-119':'libro','PSA-121':'monte','PSA-133':'mesa','ISA-40':'monte','ISA-55':'pozo','JER-36':'libro','EZK-34':'rebano','JON-1':'viento','MAT-6':'don','MAT-18':'rebano','MAT-26':'mesa','MAT-27':'cruz','MRK-15':'cruz','MRK-16':'sepulcro','LUK-2':'rebano','LUK-23':'cruz','LUK-24':'sepulcro','JHN-2':'mesa','JHN-6':'mesa','JHN-7':'pozo','JHN-11':'sepulcro','JHN-15':'fruto','JHN-18':'cadena','JHN-19':'cruz','JHN-20':'sepulcro','JHN-21':'rebano','ACT-12':'cadena','ACT-16':'cadena','ROM-5':'cruz','ROM-6':'sepulcro','ROM-8':'paloma','1CO-1':'cruz','1CO-3':'torre','1CO-13':'don','GAL-3':'cruz','EPH-6':'torre','PHP-2':'cruz','REV-1':'luz','REV-5':'libro','REV-19':'nubes','REV-21':'nubes','REV-22':'arbol'};
+let puesto='';
+function cartel(){const k=K(),t=inc()?.t||'';$('bt').textContent=cita();$('bt').hidden=!t;$('bs').textContent=t||cita();
+ const m=BASE.find(s=>s.id===ESC[k])?.motivo||DIC[k]||DIB[pos[0]];if(m!==puesto){puesto=m;$('dib').innerHTML=`<svg viewBox="180 84 240 240"><circle cx="300" cy="206" r="104" fill="#ff8a5c" opacity=".2"/><circle cx="300" cy="206" r="78" fill="#ffd3a8" opacity=".16"/>${M[m]||M.libro}</svg>`;const d=$('dib');d.style.animation='none';void d.offsetWidth;d.style.animation=''}
+ fin()}
+// al final del capítulo: el anterior y el siguiente, con su título
+function fin(){const i=LB.indexOf(libro()),c=pos[1],a=c>1?[i,c-1]:i?[i-1,LB[i-1][2]]:0,b=c<LB[i][2]?[i,c+1]:i<65?[i+1,1]:0;
+ const f=(x,n)=>{if(!x)return'';const l=LB[x[0]],t=lang==='es'&&COM[l[0]]?.[x[1]]?.t;return `<a href="#leer-${l[0]}-${x[1]}"><span>${n?'Sigue':'Antes'}${t?`: ${E(l[1])} ${x[1]}`:''}</span>${E(t||l[1]+' '+x[1])}</a>`};
+ $('fin').innerHTML=f(a,0)+f(b,1)}
+
+async function traeCom(){const b=pos[0],n=++carga;if(!COM[b]){try{const x=await fetch('com/'+b+'.json');if(!x.ok)throw 0;COM[b]=await x.json()}catch{COM[b]=null}}if(pos&&n===carga){cartel();comenta();guia();autores()}}
 const inc=()=>lang==='es'&&COM[pos[0]]?.[pos[1]]||null;
 function guia(){const x=inc(),a=(ls.get('e-'+K())||{}).a||[];$('guia').hidden=!x;$('gq').innerHTML=x?x.q.map((q,i)=>`<div><label for="g${i}">${E(q)}</label><textarea id="g${i}" placeholder="${E(U.ph)}">${E(a[i]||'')}</textarea></div>`).join(''):''}
 let tg;$('gq').oninput=()=>{const k='e-'+K(),o={a:[...$('gq').querySelectorAll('textarea')].map(x=>x.value),at:Date.now()};ls.set(k,o);clearTimeout(tg);tg=setTimeout(()=>push(k,{json:JSON.stringify(o)}),900)};
-function comenta(){const c=ls.get(`c-${K()}-${lang}`);const e=lang==='es'&&BASE.find(s=>s.id===ESC[K()]),x=inc(),d=x?.c||(Array.isArray(c)?c:e?.com);$('ct2').textContent=x?.t||'';$('ct2').hidden=!x;$('cc').innerHTML=d?d.map(x=>`<article><b>${E(x?.[0])}</b><p>${E(x?.[1])}</p></article>`).join(''):'';$('bc').hidden=!!c||!!x;if(!ocup.c)$('bc').textContent=U.cBtn}
-$('bc').onclick=async()=>{if(!sample||ocup.c)return;const k=`c-${K()}-${lang}`,ct=cita(),tx=biblia?.[pos[0]]?.[pos[1]];ocup.c=1;$('bc').textContent=U.making;let mal=0;
- try{const r=await sample.json(`Escribe un comentario bíblico de ${ct} en ${LANGS[lang]}. Devuelve solo un JSON: [["1-3","comentario"],...], entre 6 y 12 entradas que cubran todo el capítulo en orden. Cada comentario, de 30 a 70 palabras: sentido en su contexto histórico y literario, y términos hebreos o griegos solo si ayudan. Distingue dato de interpretación, presenta con justicia las lecturas de distintas tradiciones cristianas y respeta al judaísmo. No atribuyas ideas a autores concretos ni inventes fuentes.${tx?'\nTexto: '+JSON.stringify(tx):''}`);
-  if(!Array.isArray(r)||!r.length)throw 0;const o=r.map(x=>[String(x?.[0]??''),String(x?.[1]??'')]);ls.set(k,o);push(k,{json:JSON.stringify(o)})}catch{mal=1}
- ocup.c=0;if(pos){comenta();if(mal)$('bc').textContent=U.err}};
+function comenta(){const X=inc(),P=!!(X&&(X.pr||X.c));$('fqC').hidden=!P;$('cc').className=P?'cc prs':'cc';if(P){Preguntas.pinta(pos[0],pos[1],X);return}
+ $('cc').innerHTML=COM[pos[0]]===null?'<p>No se pudieron abrir las preguntas. Revisa tu conexión.</p><button id="ccR">Reintentar</button>':'<p class="small">Abriendo…</p>';if($('ccR'))$('ccR').onclick=()=>{delete COM[pos[0]];comenta();traeCom()}}
 const PAD=()=>({...COM[pos[0]]?.[pos[1]]?.p,...VER[K()]});
-function autores(){const V=PAD();
- const card=a=>{const k=`k-${K()}-${a[0]}-${lang}`,s=ls.get(k),v=V[a[0]];let x='';
-  if(s)x=s.t?`<p>${E(s.t)}</p><div class="small">${E(U.srcs)}: ${(s.s||[]).filter(q=>/^https?:\/\//.test(q.url)).map(q=>`<a href="${E(q.url)}">${E(q.title||q.url)}</a>`).join(' · ')}</div>`:`<p class="small">${E(U.none)}</p>`;
-  else if(v)x=`<p>${v[3]?`<b>v. ${E(v[3])}</b> `:''}${E(v[0])}</p><div class="small"><a href="${E(v[2])}">${E(v[1])}</a></div>`;
-  return `<article><h3>${E(a[1])} <span>${E(a[2])}</span></h3>${x}<button data-a="${a[0]}"${busca&&!ocup[k]?'':' disabled'}>${E(ocup[k]?U.looking:s||v?U.again:U.find)}</button></article>`};
- $('autores').innerHTML=[0,1].map(g=>`<h2>${E(g?U.modern:U.fathers)}</h2><div class="au">${AUT.filter(a=>a[3]===g).map(card).join('')}</div>`).join('');
- $('btodos').disabled=!busca||!!ocup.todos;$('bpara').hidden=!ocup.todos;$('ps').textContent=busca?'':U.nosearch}
-async function consulta(id){const a=AUT.find(x=>x[0]===id),k=`k-${K()}-${id}-${lang}`,ct=cita(),kk=K();if(ocup[k])return;ocup[k]=1;autores();let mal=0;
- try{const r=await sample(`Busca en la web qué escribió o predicó ${a[1]} sobre ${ct} de la Biblia, o sobre versículos de ese capítulo. Usa solo fuentes que muestren su obra o la citen con claridad; prefiere editoriales, bibliotecas y sitios oficiales, y evita copias pirata.
-Si encuentras algo fiable, responde en ${LANGS[lang]} con un resumen de 40 a 90 palabras, con tus propias palabras, sin Markdown y sin citas de más de 12 palabras. Termina nombrando la obra y la sección. No completes con lo que supones que pensaría.
-Si no encuentras una fuente fiable de este autor sobre este capítulo, responde solo: NADA`,{webSearch:true});
-  const s=(r.sources||[]).slice(0,4).map(q=>({url:String(q.url),title:String(q.title||'').slice(0,90)})),t=r.text.trim();const o=/^\W*NADA\W*$/i.test(t)||!s.length?{t:''}:{t,s};
-  if(o.t||!VER[kk]?.[id]){ls.set(k,o);push(k,{json:JSON.stringify(o)})}}catch(e){mal=e?.code||1}
- delete ocup[k];if(pos){autores();if(mal)$('ps').textContent=U.err}return !mal}
-$('autores').onclick=e=>{const a=e.target.dataset.a;if(a&&busca)consulta(a)};
-$('btodos').onclick=async()=>{if(!busca||ocup.todos)return;const aqui=K();ocup.todos=1;para=false;autores();for(const a of AUT){if(para||!pos||K()!==aqui)break;if(ls.get(`k-${aqui}-${a[0]}-${lang}`)||PAD()[a[0]])continue;if(!await consulta(a[0]))break}delete ocup.todos;if(pos){const m=$('ps').textContent;autores();if(m)$('ps').textContent=m}};
-$('bpara').onclick=()=>{para=true;$('bpara').hidden=true};
-$('lib').innerHTML=LB.map(l=>`<option value="${l[0]}">${l[1]}</option>`).join('');
-$('lib').onchange=e=>ir(e.target.value,1);$('cap').onchange=e=>ir(pos[0],e.target.value);
+function autores(){const V=PAD(),falta=[];
+ const card=a=>{const s=ls.get(`k-${K()}-${a[0]}-es`),v=V[a[0]];let x='';
+  if(v)x=`<p>${v[3]?`<b>v. ${E(v[3])}</b> `:''}${E(v[0])}</p><div class="small"><a href="${E(v[2])}">${E(v[1])}</a></div>`;
+  else if(s?.t)x=`<p>${E(s.t)}</p><div class="small">${E(U.srcs)}: ${(s.s||[]).filter(q=>/^https?:\/\//.test(q.url)).map(q=>`<a href="${E(q.url)}">${E(q.title||q.url)}</a>`).join(' · ')}</div>`;
+  else{falta.push(a[1]);return ''}
+  return `<article><h3>${E(a[1])} <span>${E(a[2])}</span></h3>${x}</article>`};
+ $('autores').innerHTML=[0,1].map(g=>{const h=AUT.filter(a=>a[3]===g).map(card).join('');return h&&`<h2>${E(g?U.modern:U.fathers)}</h2><div class="au">${h}</div>`}).join('')+(falta.length?`<p class="small">Todavía sin una fuente revisada para este capítulo: ${E(falta.join(', '))}.</p>`:'')}
+const ir=(b,c)=>{location.hash=`leer-${b}-${c}`};
+// ---------- elegir pasaje: lista de libros, capítulos o una cita escrita ----------
+const GRU=[['Ley',0,5],['Historia',5,17],['Poesía y sabiduría',17,22],['Profetas',22,39],['Evangelios y Hechos',39,44],['Cartas',44,65],['Profecía',65,66]];
+const sinT=x=>x.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/\s+/g,'');
+const ABR={gn:'GEN',ex:'EXO',lv:'LEV',nm:'NUM',dt:'DEU',jos:'JOS',jue:'JDG',rt:'RUT',sal:'PSA',pr:'PRO',ec:'ECC',cnt:'SNG',is:'ISA',jr:'JER',ez:'EZK',dn:'DAN',os:'HOS',jl:'JOL',mt:'MAT',mr:'MRK',mc:'MRK',lc:'LUK',jn:'JHN',hch:'ACT',ro:'ROM',rm:'ROM','1co':'1CO','2co':'2CO',ga:'GAL',ef:'EPH',fil:'PHP',flp:'PHP',flm:'PHM',stg:'JAS',heb:'HEB',ap:'REV','1jn':'1JN','2jn':'2JN','3jn':'3JN','1p':'1PE','2p':'2PE'};
+function lee(q){const m=q.trim().match(/^(\d?\s*[^\d:.,]+?)\s*(\d+)?(?:\s*[:.,\s]\s*(\d+))?(?:\s*-\s*\d+)?$/);if(!m)return null;
+ const n=sinT(m[1]),l=LB.filter(x=>sinT(x[1]).startsWith(n)),b=LB.find(x=>x[0]===ABR[n])||l.find(x=>sinT(x[1])===n)||l[0];return {l:b&&!l.includes(b)?[b,...l]:l,b,c:+m[2]||0,v:+m[3]||0}}
+function libros(q=''){const r=q.trim()?lee(q):null,ok=r?r.l:q.trim()?[]:LB;
+ $('libs').innerHTML=(r?.b&&r.c?`<button class="pri" data-ir style="width:100%;margin-top:8px">Ir a ${E(r.b[1])} ${Math.min(r.c,r.b[2])}${r.v?':'+r.v:''}</button>`:'')+(ok.length?GRU.map(g=>{const x=LB.slice(g[1],g[2]).filter(l=>ok.includes(l));return x.length?`<h3>${g[0]}</h3><div class="g">${x.map(l=>`<button data-l="${l[0]}"${pos?.[0]===l[0]?' aria-current="true"':''}>${E(l[1])}</button>`).join('')}</div>`:''}).join(''):'<p>No encuentro ese libro. Prueba con «Juan 3:16» o «Salmos 23».</p>')}
+function caps(b){const l=LB.find(x=>x[0]===b);$('libs').innerHTML=`<button data-atras>‹ Todos los libros</button><h2 style="margin:18px 0 12px">${E(l[1])}</h2><div class="c">${Array.from({length:l[2]},(_,i)=>`<button data-c="${i+1}" data-b="${b}"${pos?.[0]===b&&pos[1]===i+1?' aria-current="true"':''}>${i+1}</button>`).join('')}</div>`;$('eli').scrollTop=0}
+const salta=(b,c,v)=>{$('eli').close();const h=`#leer-${b}-${c}${v?'-'+v:''}`;if(location.hash===h)route();else location.hash=h};
+$('lug').onclick=()=>{$('ira').value='';libros();$('eli').showModal();if(matchMedia('(pointer:fine)').matches)$('ira').focus();else{$('eli').focus();$('libs').querySelector('[aria-current]')?.scrollIntoView({block:'center'})}};
+$('ira').oninput=e=>libros(e.target.value);
+$('fi').onsubmit=e=>{e.preventDefault();const r=lee($('ira').value);if(!r?.b)return;if(r.c)salta(r.b[0],Math.min(r.c,r.b[2]),r.v);else caps(r.b[0])};
+$('libs').onclick=e=>{const d=e.target.closest('button')?.dataset;if(!d)return;if('ir' in d)$('fi').requestSubmit();else if('atras' in d){$('ira').value='';libros()}else if(d.l){if(LB.find(x=>x[0]===d.l)[2]===1)salta(d.l,1);else caps(d.l)}else if(d.c)salta(d.b,d.c)};
+// ---------- ajustes de lectura ----------
+const TAM=[18,21,24,28],talla=i=>{document.documentElement.style.setProperty('--ts',TAM[i]+'px');$('tam').innerHTML=TAM.map((t,j)=>`<button data-n="${j}" aria-pressed="${j===i}" aria-label="Tamaño ${j+1} de ${TAM.length}" style="font-size:${15+j*4}px">A</button>`).join('')};
+talla(TAM[ls.get('ts')]?ls.get('ts'):1);
+$('tam').onclick=e=>{const n=e.target.dataset.n;if(n){ls.set('ts',+n);talla(+n)}};
+$('aa').onclick=()=>$('aju').showModal();
+document.querySelectorAll('dialog').forEach(d=>d.onclick=e=>{if(e.target===d||'x' in e.target.dataset)d.close()});
+// la barra de arriba se aparta al bajar y vuelve al subir
+let yA=0;addEventListener('scroll',()=>{const y=scrollY;if(Math.abs(y-yA)<8)return;document.body.classList.toggle('baja',y>yA&&y>260);yA=y},{passive:true});
 const mueve=d=>{let i=LB.indexOf(libro()),c=pos[1]+d;if(c<1){if(!i)return;i--;c=LB[i][2]}else if(c>LB[i][2]){if(i===65)return;i++;c=1}ir(LB[i][0],c)};
 $('ant').onclick=()=>mueve(-1);$('sig').onclick=()=>mueve(1);
-$('vis').onclick=e=>{const w=e.target.dataset.w;if(w==='b'){const p=ls.get('pos')||['JHN',4];ir(p[0],p[1])}else if(w==='e'){location.hash=cur?.id||BASE[0].id}};
-const tab=p=>{for(const x of['p1','p2','p3'])$(x).hidden=x!==p;document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.p===p));ls.set('tab',p)};
+$('vis').onclick=e=>{const w=e.target.closest('[data-w]')?.dataset.w;if(w==='b'){const p=ls.get('pos')||['JHN',4];ir(p[0],p[1])}else if(w==='d')location.hash='diccionario';else if(w==='s')location.hash='buscar';else if(w==='g')location.hash='guardados';else if(w==='e'){location.hash=cur?.id||BASE[0].id}};
+const tab=p=>{if(p!=='p1')Strong.cierra();for(const x of['p1','p2','p3'])$(x).hidden=x!==p;document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.p===p));ls.set('tab',p)};
 document.querySelector('.tabs').onclick=e=>{if(e.target.dataset.p)tab(e.target.dataset.p)};tab(['p1','p2','p3'].includes(ls.get('tab'))?ls.get('tab'):'p1');
-lee().then(b=>{if(b){biblia=b;if(pos)pintaTexto()}}).catch(()=>{});
+const nombre=b=>LB.find(l=>l[0]===b)?.[1]||b;const ficha=(p,nota)=>Versiones.compara(pos[0],pos[1],p.querySelector('.nv').dataset.v,nota);Strong.ini({ls,nombre,vers:p=>ficha(p)});
+Versiones.ini({ls,nombre,numeros:()=>pos?leidos.map(x=>x[0]):[],hoja:(...x)=>Marcas.hoja(...x),cambia:()=>{if(pos){pintaTexto();document.body.classList.remove('baja')}else if(!$('vS').hidden)Buscar.otra()}});
+const orden=()=>LB.map(l=>l[0]);
+Marcas.ini({ls,nombre,orden,lugar:()=>pos,ultimo:()=>(ls.get('pos')||['JHN',4]).join('-'),texto:(b,c,v)=>pos&&pos[0]===b&&pos[1]===c?leidos.find(x=>String(x[0])===String(v))?.[1]:''});
+const trae=async f=>{const x=await fetch(f,{cache:'no-cache'});if(!x.ok)throw Error('red');return x};
+Preguntas.ini({ls,nombre,LB,trae,capitulo:async(b,c)=>{const id=Versiones.actual();if(id!=='RV'){const X=await Versiones.libro(id,b);if(X)return X[c-1]}return (await Strong.libro(b))[c].map(x=>[x[0],Strong.plano(x[1])])}});
+Buscar.ini({ls,nombre,orden,cita:q=>{const r=lee(q);if(!r?.b||!r.c||r.c>r.b[2])return null;return [`${r.b[0]}-${r.c}${r.v?'-'+r.v:''}`,`${r.b[1]} ${r.c}${r.v?':'+r.v:''}`]}});
+// en la 1909 las palabras abren el diccionario; en las demás, tocar el versículo abre su hoja
+$('lec').addEventListener('click',e=>{const p=e.target.closest('p[id]');if(!p)return;const nt=e.target.closest('.nt');if(nt||e.target.closest('.nv')||(Versiones.actual()!=='RV'&&!getSelection().toString())){e.stopPropagation();ficha(p,!!nt)}});
+$('tip').onclick=e=>{if('rv' in e.target.dataset){ls.set('ver','RV');Versiones.etiqueta();pintaTexto()}};
 if(!location.hash){const p=ls.get('pos')||['JHN',4];history.replaceState(null,'',`#leer-${p[0]}-${p[1]}`)}
 
 cur=all().find(x=>x.id===ls.get('last'))||BASE[0];route();
 (async()=>{const use=n=>window.claude?.use?window.claude.use(n).catch(()=>null):Promise.resolve(null);
- use('sample').then(async s=>{sample=s;ai(!!s);try{busca=!!s&&!!(await s.limits()).webSearch}catch{}if(pos)autores();if(s&&(cur.lang||'es')!==lang)show()});
- const[d,u]=await Promise.all([use('db'),use('user')]);if(!d||!u)return;try{uid=await u.id();if(!uid)return;db=d;pull();
- const c=await db.collection('data/users/'+uid).get();for(const x of c.docs){const j=x.data()?.json;if(!j)continue;const q=x.id||'';if(/^[cke]-/.test(q)){if(!ls.get(q))ls.set(q,JSON.parse(j));continue}const s=norm(JSON.parse(j));if(s&&!mine.some(m=>m.id===s.id))mine.push(s)}
+ const[d,u]=await Promise.all([use('db'),use('user')]);if(!d||!u)return;try{uid=await u.id();if(!uid)return;db=d;pull();try{Marcas.conecta(d,uid)}catch{}
+ const c=await db.collection('data/users/'+uid).get();for(const x of c.docs){const j=x.data()?.json;if(!j)continue;const q=x.id||'';if(/^[ckeq]-/.test(q)){if(!ls.get(q))ls.set(q,JSON.parse(j));continue}const s=norm(JSON.parse(j));if(s&&!mine.some(m=>m.id===s.id))mine.push(s)}
  ls.set('mine',mine);nav();if(pos)pinta();if(location.hash.slice(1)!==cur.id&&location.hash)route()}catch{}})();
 }
 </script>

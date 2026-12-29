@@ -46,7 +46,9 @@ public class MainActivity extends Activity {
                 Uri u = r.getUrl();
                 if (!HOST.equals(u.getHost())) return null;
                 String p = u.getPath() == null || u.getPath().equals("/") ? "index.html" : u.getPath().substring(1);
-                String tipo = p.endsWith(".html") ? "text/html" : p.endsWith(".json") ? "application/json" : "application/octet-stream";
+                String tipo = p.endsWith(".html") ? "text/html" : p.endsWith(".json") ? "application/json"
+                        : p.endsWith(".css") ? "text/css" : p.endsWith(".js") ? "text/javascript"
+                        : p.endsWith(".woff2") ? "font/woff2" : "application/octet-stream";
                 try {
                     return new WebResourceResponse(tipo, "utf-8", getAssets().open(p));
                 } catch (IOException e) {
@@ -80,6 +82,11 @@ public class MainActivity extends Activity {
     @Override
     @SuppressWarnings("deprecation")
     public void onBackPressed() {
-        if (web.canGoBack()) web.goBack(); else super.onBackPressed();
+        // Primero cierra la hoja o la ficha que esté abierta; si no hay ninguna, vuelve atrás.
+        web.evaluateJavascript("(()=>{const d=[...document.querySelectorAll('dialog[open]')].pop();if(d){d.close();return 1}"
+                + "const f=document.getElementById('fic');if(f&&!f.hidden){document.getElementById('ficX').click();return 1}return 0})()", r -> {
+            if ("1".equals(r)) return;
+            if (web.canGoBack()) web.goBack(); else finish();
+        });
     }
 }

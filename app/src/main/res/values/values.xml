@@ -2,7 +2,7 @@
 <resources>
     <string name="app_name">Biblia en contexto</string>
     <color name="granate">#8A1538</color>
-    <style name="App" parent="android:Theme.Material.NoActionBar">
+    <style name="App" parent="android:Theme.Material.Light.NoActionBar">
         <item name="android:windowBackground">@color/granate</item>
         <item name="android:statusBarColor">@color/granate</item>
         <item name="android:navigationBarColor">@color/granate</item>
