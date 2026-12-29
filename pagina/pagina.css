@@ -12,3 +12,6 @@ dialog .in{padding-bottom:calc(28px + env(safe-area-inset-bottom,0px))}
 #insD li svg{width:30px;height:30px;flex:none;margin-left:auto;color:var(--v2)}
 #act{display:flex;justify-content:center;align-items:center;gap:14px;background:#00697a;color:#fff;padding:8px 18px;flex-wrap:wrap}#act[hidden]{display:none}#act button{background:#fff;color:#00525e;min-height:44px}
 .avi select{font:600 18px var(--ui);background:var(--rose);color:var(--ink);border:0;border-radius:14px;padding:10px 14px;min-height:46px}.avi .ira{margin:0;min-height:46px}
+/* en Safari la animación puede quedarse en el primer paso mientras se descarga la app: ese paso nunca debe ser invisible */
+@keyframes sale{from{transform:translateY(16px)}}
+.avi select{appearance:none;-webkit-appearance:none;padding-right:42px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23a3133d' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9.500L12 15.500L18 9.500'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;background-size:20px}

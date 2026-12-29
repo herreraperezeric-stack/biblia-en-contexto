@@ -47,7 +47,7 @@ with sync_playwright() as p:
     g.goto(U); g.wait_for_selector('#lec .pz'); g.wait_for_timeout(700)
     ok('abre Juan 4', 'Juan 4' in g.inner_text('#lugT')); foto('inicio')
     ok('invita a poner el ícono', 'pantalla de inicio' in g.inner_text('#ins')); g.click('#ins .pri'); g.wait_for_timeout(500); foto('instalar')
-    ok('explica cómo', g.locator('#insD li').count() == 3); g.click('#insD [data-x]')
+    ok('explica cómo', g.locator('#insD li').count() == 3); ok('la hoja se ve', g.evaluate("getComputedStyle(document.querySelector('#insD')).opacity") == '1'); g.click('#insD [data-x]')
     ok('nada se sale de la pantalla', g.evaluate('document.documentElement.scrollWidth<=innerWidth'))
     for h in ('manifest.webmanifest', 'iconos/iphone.png', 'iconos/compartir.png', 'avisos/0730.ics'):
         ok('existe ' + h, c.request.get(U + h).ok)
