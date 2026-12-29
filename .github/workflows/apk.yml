@@ -69,6 +69,25 @@ jobs:
         if: always()
         with: { name: pantallas, path: pantallas, if-no-files-found: ignore }
 
+  # Sin el secreto FIRMA, el APK probado espera en la rama «sin-firmar» a que se firme aparte (herramientas/firmar.py)
+  entregar:
+    needs: [apk, prueba]
+    if: needs.apk.outputs.propia == 'no' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: Biblia-en-contexto, path: salida }
+      - run: |
+          cd salida
+          echo "$((100 + GITHUB_RUN_NUMBER)) $GITHUB_SHA" > version.txt
+          git init -q -b sin-firmar
+          git -c user.name=GitHub -c user.email=noreply@github.com add -A
+          git -c user.name=GitHub -c user.email=noreply@github.com commit -qm "APK probado, sin la firma de la app"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY.git" sin-firmar
+
   publicar:
     needs: [apk, prueba]
     if: needs.apk.outputs.propia == 'si' && github.ref == 'refs/heads/main'

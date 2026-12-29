@@ -11,11 +11,15 @@ Funciona sin cuenta, sin IA y sin servidor. La app completa está en `web/`.
 
 ## Cómo se crea el APK
 
-Cada cambio en `main` crea el APK, lo prueba en un emulador y, si todo sale bien, actualiza la descarga.
+Cada cambio en `main` crea el APK, lo prueba en un emulador y lo deja en la rama `sin-firmar`. Para actualizar la descarga:
 
-La firma está en el secreto `FIRMA` (Settings, Secrets and variables, Actions), con el formato `clave:archivo PKCS12 en base64`. Quien la tenga puede crear actualizaciones de esta app: no se comparte ni se sube al repositorio. Si se pierde, los celulares que ya tienen la app no podrán actualizarla encima.
+1. Firmarlo con `python3 herramientas/firmar.py <clave.txt> <entrada.apk> <salida.apk>`.
+2. Subir el resultado a la rama `firmada`, con el nombre `Biblia-en-contexto.apk`.
+3. Ejecutar «Publicar descarga» en Actions. Comprueba que la firma sea la de la app, prueba el APK y actualiza el enlace.
 
-Sin ese secreto, el APK se firma con una clave de un solo uso y queda únicamente en Actions, sin actualizar la descarga.
+La clave la guarda el dueño de la app: no se comparte ni se sube al repositorio. Si se pierde, los celulares que ya tienen la app no podrán actualizarla encima.
+
+Si algún día se quiere que GitHub lo haga todo solo, basta con guardar esa clave en el secreto `FIRMA` (Settings, Secrets and variables, Actions).
 
 ## Fuentes y licencias
 

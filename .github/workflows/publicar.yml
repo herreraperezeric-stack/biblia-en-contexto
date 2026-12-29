@@ -1,0 +1,35 @@
+name: Publicar descarga
+# Toma el APK ya firmado de la rama «firmada», comprueba que la firma sea la de la app, lo prueba y actualiza la descarga.
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  publicar:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Comprobar la firma
+        run: |
+          git fetch -q --depth 1 origin firmada
+          git show FETCH_HEAD:Biblia-en-contexto.apk > Biblia-en-contexto.apk
+          H=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+          "$H/apksigner" verify --verbose --print-certs Biblia-en-contexto.apk | tee firma.log
+          grep -q "certificate SHA-256 digest: $(cat herramientas/firma.sha256)" firma.log
+          "$H/zipalign" -c 4 Biblia-en-contexto.apk
+          V=$("$H/aapt2" dump badging Biblia-en-contexto.apk | sed -n "s/.*package: name='com.bibliaencontexto.app' versionCode='\([0-9]*\)'.*/\1/p")
+          test -n "$V" && echo "V=$V" >> "$GITHUB_ENV" && echo "versión $V"
+      - name: Activar aceleración
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          arch: x86_64
+          target: google_apis
+          script: python3 herramientas/prueba.py
+      - name: Actualizar la descarga
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "v$V" Biblia-en-contexto.apk --target "$GITHUB_SHA" --title "Biblia en contexto 3.$((V - 100))" --notes "Descarga **Biblia-en-contexto.apk** y ábrelo en tu celular Android para instalarlo o actualizarlo." --latest
