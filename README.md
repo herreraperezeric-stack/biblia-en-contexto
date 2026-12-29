@@ -4,6 +4,8 @@ Funciona sin cuenta, sin IA y sin servidor. La app completa está en `web/`.
 
 **Descargar:** [Biblia-en-contexto.apk](https://github.com/herreraperezeric-stack/biblia-en-contexto/releases/latest/download/Biblia-en-contexto.apk). El enlace siempre lleva a la última versión.
 
+**iPhone y computadora:** <https://herreraperezeric-stack.github.io/biblia-en-contexto/>. Es la misma app como página web instalable; se arma con `pagina/arma.py` y se abre desde Actions, «Página web».
+
 - **Dentro del APK:** la Reina-Valera 1909 con números Strong, el diccionario, las preguntas y respuestas, los comentarios, los versículos conectados, la presentación de los 66 libros, los planes de lectura y el buscador. Todo eso se usa sin internet.
 - **Se descarga solo si la persona lo pide:** las otras versiones de la Biblia (`web/ver/`). Se bajan de este mismo repositorio, así que debe seguir siendo público y conservar su nombre.
 - **Se abren en YouVersion:** las versiones con derechos reservados, como Dios Habla Hoy.

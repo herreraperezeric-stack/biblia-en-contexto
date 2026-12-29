@@ -2,7 +2,7 @@ name: Página web
 # Arma la página para iPhone, la prueba y la abre al público (Settings, Pages, Source: GitHub Actions).
 on:
   push:
-    branches: [main, pagina-web]
+    branches: [main]
     paths: ['web/**', 'pagina/**', '.github/workflows/pagina.yml']
   workflow_dispatch:
 permissions:
@@ -14,8 +14,8 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: '3.12' }
-      - run: pip install -q playwright && playwright install --with-deps webkit > /dev/null
-      - run: python3 pagina/prueba.py webkit
+      - run: pip install -q playwright pillow && playwright install --with-deps webkit > /dev/null
+      - run: python3 pagina/prueba.py webkit --fotos
 
   iphone:
     runs-on: macos-15

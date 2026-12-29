@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Usa la página como en un iPhone: instalarla, leer sin internet, recordatorio y actualización. Uso: prueba.py <webkit|chromium>"""
-import base64, functools, http.server, io, pathlib, shutil, subprocess, sys, threading, time
+import base64, functools, http.server, io, pathlib, subprocess, sys, threading, time
 from playwright.sync_api import sync_playwright
 
 MOTOR = sys.argv[1]
@@ -78,5 +78,10 @@ with sync_playwright() as p:
     n = g.evaluate("caches.open('bc-nueva00001').then(c=>c.keys()).then(k=>k.length)"); ok('conserva lo ya guardado', n > 300, n)
     ok('conserva el plan', g.evaluate("JSON.parse(localStorage.getItem('bc:q-plan')).id") == 'juan')
     ok('sin errores', not er, er[:4]); b.close()
+if '--fotos' in sys.argv:  # para verlas desde el registro de GitHub
+    from PIL import Image
+    for f in sorted(FOTOS.glob(MOTOR + '-*.png')):
+        m = Image.open(f).convert('RGB'); m.thumbnail((900, 760)); z = io.BytesIO(); m.save(z, 'JPEG', quality=55)
+        print(f'FOTO {f.stem} ' + base64.b64encode(z.getvalue()).decode())
 print('Fallaron: ' + ', '.join(mal) if mal else 'Todo bien')
 sys.exit(1 if mal else 0)
